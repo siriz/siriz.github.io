@@ -123,3 +123,8 @@ button {
     animation: none !important;
   }
 }
+
+/* Korean wraps between words, not inside them */
+:lang(ko) {
+  word-break: keep-all;
+}

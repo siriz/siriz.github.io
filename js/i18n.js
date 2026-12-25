@@ -1,4 +1,4 @@
-// Language state. Content objects carry { en, ja }; t() picks the active one.
+// Language state. Content objects carry { en, ja, ko }; t() picks the active one.
 import { languages } from '../data/ui.js';
 
 const STORAGE_KEY = 'lang';

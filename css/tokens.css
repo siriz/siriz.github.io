@@ -26,7 +26,8 @@
 
   /* Type */
   --font-sans: "Inter", "Helvetica Neue", "Segoe UI", system-ui, -apple-system,
-    "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
   --fs-label: 12px;
   --fs-small: 14px;
