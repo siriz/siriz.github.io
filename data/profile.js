@@ -16,13 +16,13 @@ export const profile = {
     { href: 'https://www.linkedin.com/in/sungsil-hwang-29aa4943', label: { en: 'LinkedIn', ja: 'LinkedIn' } },
   ],
   facts: [
-    { label: { en: 'Experience', ja: '経験' }, value: { en: '19+ years in engineering and prototyping', ja: 'エンジニアリングとプロトタイピングで19年以上' } },
+    { label: { en: 'Experience', ja: '経験' }, value: { en: '20+ years in design, engineering and prototyping', ja: 'デザイン・エンジニアリング・プロトタイピングで20年以上' } },
     { label: { en: 'Now', ja: '現在' }, value: { en: 'Automotive UX/UI, AI-native prototyping', ja: '自動車UX/UI、AIネイティブなプロトタイピング' } },
     { label: { en: 'Based in', ja: '拠点' }, value: { en: 'Tokyo, Japan', ja: '東京' } },
   ],
   about: {
-    en: 'Ten years as a chief engineer in commercial web and app development, then nine more leading interactive UI and proof-of-concept prototyping in an automotive design organisation. I take a concept through UX design, engineering and a working prototype myself, and use AI coding workflows to do it quickly.',
-    ja: 'Web・アプリの受託開発でチーフエンジニアを約10年、その後は自動車メーカーのデザイン組織でインタラクティブUIとPoCプロトタイピングを9年以上リードしてきました。コンセプトからUX設計、実装、動くプロトタイプまでを自らの手で一貫して行い、AIコーディングワークフローでそれを高速化しています。',
+    en: 'Trained in multimedia design, I started as a designer who also wrote the code. Ten years at a web integration firm followed, ending as chief engineer, and then nine more leading interactive UI and proof-of-concept prototyping in an automotive design organisation. I take a concept through UX design, engineering and a working prototype myself, and use AI coding workflows to do it quickly.',
+    ja: 'マルチメディアデザインを学び、自らコードも書くデザイナーとしてキャリアを始めました。Webインテグレーション企業で約10年、最後はチーフエンジニアを務め、その後は自動車メーカーのデザイン組織でインタラクティブUIとPoCプロトタイピングを9年以上リードしています。コンセプトからUX設計、実装、動くプロトタイプまでを自らの手で一貫して行い、AIコーディングワークフローでそれを高速化しています。',
   },
   timeline: [
     {
@@ -49,8 +49,17 @@ export const profile = {
       role: { en: 'Chief Engineer', ja: 'チーフエンジニア' },
       org: 'Mitsue-Links Co., Ltd.',
       body: {
-        en: 'System architecture, UI/UX consulting and full-stack development for commercial web and app projects.',
-        ja: '商用Web・アプリ案件のシステム設計、UI/UXコンサルティング、フルスタック開発。',
+        en: 'From Flash developer to chief interaction architect to chief engineer. System architecture, app and full-stack development, prototypes for user testing, R&D and technical training for production staff.',
+        ja: 'Flashデベロッパーからチーフ・インタラクション・アーキテクト、チーフエンジニアへ。システム設計、アプリ・フルスタック開発、ユーザーテスト用プロトタイプ、研究開発、制作スタッフへの技術教育。',
+      },
+    },
+    {
+      period: '2003 — 2007',
+      role: { en: 'Designer and Web Engineer', ja: 'デザイナー / Webエンジニア' },
+      org: 'H2GSoft (Korea) · Relax (Japan)',
+      body: {
+        en: 'UI design, Flash game development, and design plus front-end and back-end development of e-commerce sites.',
+        ja: 'UIデザイン、Flashゲーム開発、ECサイトのデザインとフロントエンド・バックエンド開発。',
       },
     },
   ],

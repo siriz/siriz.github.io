@@ -3,6 +3,7 @@ import { ui } from '../../data/ui.js';
 import { el, link } from '../dom.js';
 import { t } from '../i18n.js';
 import { sectionHead } from './shared.js';
+import { renderEarlier } from './earlier.js';
 
 export function renderAbout() {
   return el(
@@ -28,6 +29,7 @@ export function renderAbout() {
         ),
       ),
     ),
+    renderEarlier(),
   );
 }
 

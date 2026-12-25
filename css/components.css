@@ -204,7 +204,48 @@
   line-height: 1.5;
 }
 
+.timeline {
+  border-bottom: 1px solid var(--line);
+}
+
+/* Earlier work and notes: two hairline lists side by side */
+.notes-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--s-8);
+  margin-top: var(--s-10);
+}
+
+.notes__title {
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+
+.notes__row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  column-gap: var(--s-2);
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.notes__row .label {
+  padding-top: 4px;
+}
+
+.notes__text {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
 @media (max-width: 900px) {
+  .notes-grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+    margin-top: var(--s-8);
+  }
+
   .grid-lines--4,
   .tools {
     grid-template-columns: repeat(2, 1fr);

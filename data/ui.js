@@ -59,7 +59,7 @@ export const ui = {
     },
     about: {
       label: { en: '05 — About', ja: '05 — 経歴' },
-      title: { en: 'Engineer first, in a design organisation', ja: 'デザイン組織の中のエンジニア' },
+      title: { en: 'Between design and engineering', ja: 'デザインとエンジニアリングのあいだで' },
     },
   },
 };

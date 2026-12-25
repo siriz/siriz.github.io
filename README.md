@@ -20,6 +20,7 @@ python -m http.server 8000
 | `css/base.css`, `layout.css`, `components.css`, `work.css` | 기본 스타일, 페이지 틀, 카드류, 대표 프로젝트 |
 | `data/featured/*.js` | 대표 프로젝트 4개 (VIA, VehicleCamSplat, LiveBridge, Tempo) |
 | `data/enterprise.js`, `tools.js`, `capabilities.js`, `profile.js` | 나머지 섹션의 내용 |
+| `data/earlier.js` | 2007~2017 수탁 프로젝트, 기고·세미나·자격 |
 | `data/ui.js` | 메뉴, 섹션 제목 등 공통 문구 |
 | `js/main.js`, `js/sections/*.js` | 데이터를 읽어 화면을 그리는 코드 |
 | `js/i18n.js` | 언어 전환 (EN 기본, JA) |
@@ -48,6 +49,7 @@ python -m http.server 8000
 - [ ] 대표 프로젝트 미디어 파일 추가 (VIA, VehicleCamSplat, LiveBridge 남음)
 - [ ] Tempo 이미지에 보이는 통근 노선 이름을 그대로 둘지 결정
 - [ ] Enterprise 카드 4개의 문장이 대외 공개 가능한 수준인지 확인
+- [ ] 2007~2017 수탁 프로젝트 목록에서 고객사 이름을 밝힌 항목(ぐるなび, メディケア生命, オリンパス)을 그대로 둘지 확인
 - [ ] 일본어 문구 검수
 - [ ] Tempo 카드: 실제 구현된 범위(워치 연동 등)와 문구가 맞는지 확인
 - [ ] 화면 캡처에 역 이름, 일정, 알림 등 개인정보가 보이지 않는지 확인
