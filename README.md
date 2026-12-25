@@ -39,13 +39,14 @@ python -m http.server 8000
 | VIA | `assets/media/via/demo_en.mp4`, `poster.jpg` | 대화 한 턴 데모 영상 |
 | VehicleCamSplat | `assets/media/vehiclecamsplat/drive.webp` | 주행 장면 (움직이는 WebP) |
 | LiveBridge | `assets/media/livebridge/revision.mp4`, `poster.jpg` | 앞 문장 통역이 고쳐지는 순간 10~20초 |
-| Tempo | `assets/media/tempo/mode-switch.mp4`, `poster.jpg` | 모드 전환 3~5초 |
+| Tempo | `assets/media/tempo/modes.webp` (추가됨) | 모드 4개 화면. 모드 전환 영상을 넣으면 교체 |
 
 `.mp4`/`.webm`은 영상 플레이어로, 그 밖의 확장자는 이미지로 표시됩니다.
 
 ## 공개 전 확인할 것
 
-- [ ] 대표 프로젝트 4개의 미디어 파일 추가
+- [ ] 대표 프로젝트 미디어 파일 추가 (VIA, VehicleCamSplat, LiveBridge 남음)
+- [ ] Tempo 이미지에 보이는 통근 노선 이름을 그대로 둘지 결정
 - [ ] Enterprise 카드 4개의 문장이 대외 공개 가능한 수준인지 확인
 - [ ] 일본어 문구 검수
 - [ ] Tempo 카드: 실제 구현된 범위(워치 연동 등)와 문구가 맞는지 확인

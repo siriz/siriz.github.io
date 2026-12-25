@@ -45,5 +45,6 @@ export default {
     { label: { en: 'Watch face + tiles', ja: 'ウォッチフェイス + タイル' }, own: true },
   ],
   stack: ['Kotlin', 'Jetpack Compose', 'Compose for Wear OS', 'Tiles', 'Watch Face Format', 'Open-Meteo'],
-  media: { type: 'video', src: 'assets/media/tempo/mode-switch.mp4', poster: 'assets/media/tempo/poster.jpg', ready: false },
+  // Four of the five modes on the author's phone; personal cells are masked in the image.
+  media: { type: 'image', src: 'assets/media/tempo/modes.webp', poster: null, ready: true },
 };
