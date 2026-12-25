@@ -49,6 +49,17 @@ export default {
     { label: { en: 'MetaHuman', ja: 'MetaHuman', ko: 'MetaHuman' }, own: false },
   ],
   stack: ['Unreal Engine 5.8', 'MetaHuman', 'C++', 'Claude API', 'ElevenLabs', 'whisper.cpp', 'Live Link'],
-  // Still from the tuning log: the eight vowel and four consonant mouth shapes. Swap for a demo clip when available.
-  media: { type: 'image', src: 'assets/media/via/mouth-shapes.webp', poster: null, ready: true },
+  // One unedited demo turn per language; the clip follows the page language.
+  media: {
+    type: 'video',
+    src: { en: 'assets/media/via/demo_en.mp4', ja: 'assets/media/via/demo_ja.mp4', ko: 'assets/media/via/demo_ko.mp4' },
+    poster: { en: 'assets/media/via/poster_en.jpg', ja: 'assets/media/via/poster_ja.jpg', ko: 'assets/media/via/poster_ko.jpg' },
+    ratio: '16 / 9',
+    ready: true,
+    extras: [
+      { src: 'assets/media/via/lipsync_ko.gif', label: { en: 'Lip sync · Korean', ja: 'リップシンク · 韓国語', ko: '립싱크 · 한국어' } },
+      { src: 'assets/media/via/lipsync_en.gif', label: { en: 'Lip sync · English', ja: 'リップシンク · 英語', ko: '립싱크 · 영어' } },
+      { src: 'assets/media/via/lipsync_ja.gif', label: { en: 'Lip sync · Japanese', ja: 'リップシンク · 日本語', ko: '립싱크 · 일본어' } },
+    ],
+  },
 };

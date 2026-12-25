@@ -48,6 +48,18 @@ export default {
     { label: { en: 'Browser viewer layers', ja: 'ブラウザビューアのレイヤー', ko: '브라우저 뷰어 레이어' }, own: true },
   ],
   stack: ['Gaussian Splatting', 'gsplat', 'three.js', 'Spark', 'TypeScript', 'nuScenes'],
-  // Viewer screenshot (Drive look, camera wall). Scene imagery derives from nuScenes.
-  media: { type: 'image', src: 'assets/media/vehiclecamsplat/viewer.webp', poster: null, ready: true },
+  // Animated captures from the viewer. Scene imagery derives from nuScenes.
+  media: {
+    type: 'image',
+    src: 'assets/media/vehiclecamsplat/drive_0103.webp',
+    poster: null,
+    ratio: '16 / 9',
+    ready: true,
+    extras: [
+      { src: 'assets/media/vehiclecamsplat/looks_0103.webp', label: { en: 'Photo, Drive and Clay looks', ja: 'Photo・Drive・Clay の表示', ko: 'Photo · Drive · Clay 룩' } },
+      { src: 'assets/media/vehiclecamsplat/night_1094.webp', label: { en: 'Night scene', ja: '夜間のシーン', ko: '야간 장면' } },
+      { src: 'assets/media/vehiclecamsplat/sunny_0655.webp', label: { en: 'Daytime scene', ja: '日中のシーン', ko: '주간 장면' } },
+      { src: 'assets/media/vehiclecamsplat/viewer.webp', label: { en: 'Viewer with camera wall', ja: 'カメラウォール付きビューア', ko: '카메라 월이 있는 뷰어' } },
+    ],
+  },
 };

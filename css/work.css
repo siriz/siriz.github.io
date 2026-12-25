@@ -111,6 +111,29 @@
   word-break: break-all;
 }
 
+/* Supporting clips under the main media */
+.media-extras {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-1);
+  margin-top: var(--s-1);
+}
+
+.media-extras--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.media-extras__item img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #000;
+}
+
+.media-extras__item figcaption {
+  margin-top: 4px;
+}
+
 /* Metrics row under the media */
 .metrics {
   display: grid;

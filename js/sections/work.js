@@ -4,9 +4,30 @@ import { el, chips } from '../dom.js';
 import { t } from '../i18n.js';
 import { sectionHead } from './shared.js';
 
+// Smaller supporting clips shown under the main media.
+function extras(project) {
+  const items = project.media.extras;
+  if (!items) return null;
+  return el(
+    'div',
+    { class: `media-extras media-extras--${items.length}` },
+    items.map((item) =>
+      el(
+        'figure',
+        { class: 'media-extras__item' },
+        el('img', { src: item.src, alt: `${project.title}: ${t(item.label)}`, loading: 'lazy' }),
+        el('figcaption', { class: 'label', text: t(item.label) }),
+      ),
+    ),
+  );
+}
+
 // Shows the real file when `ready`; otherwise a labelled slot naming the expected path.
+// `src` and `poster` may be per-language objects.
 function media(project) {
-  const { type, src, poster, ready } = project.media;
+  const { type, ready, ratio } = project.media;
+  const src = t(project.media.src);
+  const poster = t(project.media.poster) || null;
   if (!ready) {
     return el(
       'div',
@@ -23,7 +44,9 @@ function media(project) {
     type === 'video' && /\.(mp4|webm)$/.test(src)
       ? el('video', { src, poster, controls: true, preload: 'none', playsinline: true })
       : el('img', { src, alt: `${project.title}: ${t(project.tagline)}`, loading: 'lazy' });
-  return el('div', { class: 'media' }, node);
+  const frame = el('div', { class: 'media' }, node);
+  if (ratio) frame.style.aspectRatio = ratio;
+  return frame;
 }
 
 function metrics(project) {
@@ -84,7 +107,7 @@ function project(item, index) {
       chips(item.stack),
       el('p', { class: 'project__credit', text: t(ui.credit) }),
     ),
-    el('div', { class: 'project__media' }, media(item), metrics(item)),
+    el('div', { class: 'project__media' }, media(item), extras(item), metrics(item)),
   );
 }
 
