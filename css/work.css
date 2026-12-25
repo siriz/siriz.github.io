@@ -111,6 +111,19 @@
   word-break: break-all;
 }
 
+/* Tall media columns scroll with the page instead of sticking */
+.project__media--static {
+  position: static;
+}
+
+.media--plain video {
+  background: var(--surface);
+}
+
+.media-extras--1 {
+  grid-template-columns: 1fr;
+}
+
 /* Supporting clips under the main media */
 .media-extras {
   display: grid;

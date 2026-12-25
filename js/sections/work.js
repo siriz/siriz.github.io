@@ -40,11 +40,16 @@ function media(project) {
       ),
     );
   }
-  const node =
-    type === 'video' && /\.(mp4|webm)$/.test(src)
-      ? el('video', { src, poster, controls: true, preload: 'none', playsinline: true })
-      : el('img', { src, alt: `${project.title}: ${t(project.tagline)}`, loading: 'lazy' });
-  const frame = el('div', { class: 'media' }, node);
+  const isVideo = type === 'video' && /\.(mp4|webm)$/.test(src);
+  // Silent UI captures loop on their own unless the visitor prefers reduced motion.
+  const autoLoop = project.media.loop && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const node = !isVideo
+    ? el('img', { src, alt: `${project.title}: ${t(project.tagline)}`, loading: 'lazy' })
+    : autoLoop
+      ? el('video', { src, poster, autoplay: true, loop: true, muted: true, playsinline: true, preload: 'metadata' })
+      : el('video', { src, poster, controls: true, preload: 'none', playsinline: true });
+  if (autoLoop && isVideo) node.muted = true;
+  const frame = el('div', { class: project.media.loop ? 'media media--plain' : 'media' }, node);
   if (ratio) frame.style.aspectRatio = ratio;
   return frame;
 }
@@ -107,7 +112,7 @@ function project(item, index) {
       chips(item.stack),
       el('p', { class: 'project__credit', text: t(ui.credit) }),
     ),
-    el('div', { class: 'project__media' }, media(item), extras(item), metrics(item)),
+    el('div', { class: item.media.extras ? 'project__media project__media--static' : 'project__media' }, media(item), extras(item), metrics(item)),
   );
 }
 

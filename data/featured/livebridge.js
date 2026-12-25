@@ -49,5 +49,6 @@ export default {
     { label: { en: 'Gemini Nano', ja: 'Gemini Nano', ko: 'Gemini Nano' }, own: false },
   ],
   stack: ['Kotlin', 'Jetpack Compose', 'Gemini Nano', 'Android SpeechRecognizer', 'Room', 'Media3', 'Hilt'],
-  media: { type: 'video', src: 'assets/media/livebridge/revision.mp4', poster: 'assets/media/livebridge/poster.jpg', ready: false },
+  // Session list and a recorded session with source text and translation.
+  media: { type: 'image', src: 'assets/media/livebridge/screens.webp', poster: null, ratio: '16 / 10', ready: true },
 };

@@ -49,6 +49,16 @@ export default {
     { label: { en: 'Watch face + tiles', ja: 'ウォッチフェイス + タイル', ko: '워치 페이스 + 타일' }, own: true },
   ],
   stack: ['Kotlin', 'Jetpack Compose', 'Compose for Wear OS', 'Tiles', 'Watch Face Format', 'Open-Meteo'],
-  // Four of the five modes on the author's phone; personal cells are masked in the image.
-  media: { type: 'image', src: 'assets/media/tempo/modes.webp', poster: null, ready: true },
+  // Screen recording of switching modes on the author's phone; personal cells are masked.
+  media: {
+    type: 'video',
+    src: 'assets/media/tempo/modes.mp4',
+    poster: 'assets/media/tempo/poster.jpg',
+    ratio: '4 / 5',
+    loop: true,
+    ready: true,
+    extras: [
+      { src: 'assets/media/tempo/modes.webp', label: { en: 'Home, work, move and travel modes', ja: 'home・work・move・travel モード', ko: 'home · work · move · travel 모드' } },
+    ],
+  },
 };
