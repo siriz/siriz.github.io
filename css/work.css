@@ -38,6 +38,10 @@
   color: var(--text-muted);
 }
 
+.project__actions {
+  margin-top: var(--s-3);
+}
+
 .project__blocks {
   margin-top: var(--s-4);
 }

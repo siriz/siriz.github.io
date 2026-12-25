@@ -1,7 +1,7 @@
 import { featured } from '../../data/featured.js';
 import { ui } from '../../data/ui.js';
-import { el, chips } from '../dom.js';
-import { t } from '../i18n.js';
+import { el, chips, link } from '../dom.js';
+import { getLanguage, t } from '../i18n.js';
 import { sectionHead } from './shared.js';
 
 // Smaller supporting clips shown under the main media.
@@ -85,6 +85,16 @@ function pipeline(project) {
   ];
 }
 
+// Opens a project that runs in the browser, in the language this page is in.
+function demo(project) {
+  if (!project.demo) return null;
+  return el(
+    'div',
+    { class: 'project__actions' },
+    link(`${project.demo}?lang=${getLanguage()}`, `${t(ui.liveDemo)} →`, 'btn btn--primary'),
+  );
+}
+
 function project(item, index) {
   const number = String(index + 1).padStart(2, '0');
   return el(
@@ -96,6 +106,7 @@ function project(item, index) {
       el('p', { class: 'label', text: `${number} · ${t(item.kind)}` }),
       el('h3', { class: 'project__title', text: item.title }),
       el('p', { class: 'project__tagline', text: t(item.tagline) }),
+      demo(item),
       el(
         'dl',
         { class: 'project__blocks' },

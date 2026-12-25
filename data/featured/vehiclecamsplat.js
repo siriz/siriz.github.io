@@ -47,6 +47,8 @@ export default {
     { label: { en: 'Local scene server', ja: 'ローカルシーンサーバー', ko: '로컬 장면 서버' }, own: true },
     { label: { en: 'Browser viewer layers', ja: 'ブラウザビューアのレイヤー', ko: '브라우저 뷰어 레이어' }, own: true },
   ],
+  // The viewer itself, published as a folder of this site.
+  demo: 'vehiclecamsplat/',
   stack: ['Gaussian Splatting', 'gsplat', 'three.js', 'Spark', 'TypeScript', 'nuScenes'],
   // Animated captures from the viewer. Scene imagery derives from nuScenes.
   media: {
