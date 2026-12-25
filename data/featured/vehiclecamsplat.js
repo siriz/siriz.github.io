@@ -56,6 +56,9 @@ export default {
     ratio: '16 / 9',
     ready: true,
     extras: [
+      { src: 'assets/media/vehiclecamsplat/live_0103.webp', label: { en: 'Viewer worked with the mouse, recorded live', ja: 'マウスで操作するビューア（リアルタイム録画）', ko: '마우스로 조작하는 뷰어 (실시간 녹화)' } },
+      { src: 'assets/media/vehiclecamsplat/tour_0103.webp', label: { en: 'Whole scene to detail, day', ja: '全体からディテールまで・日中', ko: '전체에서 디테일까지 · 주간' } },
+      { src: 'assets/media/vehiclecamsplat/tour_1094.webp', label: { en: 'Whole scene to detail, night', ja: '全体からディテールまで・夜間', ko: '전체에서 디테일까지 · 야간' } },
       { src: 'assets/media/vehiclecamsplat/looks_0103.webp', label: { en: 'Photo, Drive and Clay looks', ja: 'Photo・Drive・Clay の表示', ko: 'Photo · Drive · Clay 룩' } },
       { src: 'assets/media/vehiclecamsplat/night_1094.webp', label: { en: 'Night scene', ja: '夜間のシーン', ko: '야간 장면' } },
       { src: 'assets/media/vehiclecamsplat/sunny_0655.webp', label: { en: 'Daytime scene', ja: '日中のシーン', ko: '주간 장면' } },

@@ -136,6 +136,11 @@
   grid-template-columns: repeat(3, 1fr);
 }
 
+/* Seven clips: the first one takes a whole row, so the others pair up */
+.media-extras--7 .media-extras__item:first-child {
+  grid-column: 1 / -1;
+}
+
 .media-extras__item img {
   width: 100%;
   border: 1px solid var(--line);
