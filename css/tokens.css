@@ -1,0 +1,61 @@
+/* Design tokens: dark base, hairline borders, one muted accent, 8pt grid. */
+:root {
+  /* Color */
+  --bg: #0a0a0b;
+  --surface: #101113;
+  --surface-raised: #15171a;
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --text: #ecece8;
+  --text-muted: #9a9c9f;
+  --text-faint: #6b6d70;
+  --accent: #6fb5aa;
+  --accent-dim: rgba(111, 181, 170, 0.14);
+
+  /* Spacing (8pt grid) */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 40px;
+  --s-6: 48px;
+  --s-8: 64px;
+  --s-10: 80px;
+  --s-12: 96px;
+  --s-16: 128px;
+
+  /* Type */
+  --font-sans: "Inter", "Helvetica Neue", "Segoe UI", system-ui, -apple-system,
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  --fs-label: 12px;
+  --fs-small: 14px;
+  --fs-body: 16px;
+  --fs-lead: 20px;
+  --fs-h3: 24px;
+  --fs-h2: 32px;
+  --fs-h1: clamp(40px, 6.4vw, 72px);
+  --lh-tight: 1.1;
+  --lh-snug: 1.3;
+  --lh-body: 1.6;
+
+  /* Layout */
+  --container: 1120px;
+  --gutter: 24px;
+  --header-h: 64px;
+  --radius: 2px;
+
+  /* Motion */
+  --t-fast: 120ms;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --fs-h2: 24px;
+    --fs-h3: 20px;
+    --fs-lead: 18px;
+    --gutter: 16px;
+    --s-16: 80px;
+    --s-12: 64px;
+  }
+}
