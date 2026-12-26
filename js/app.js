@@ -29,7 +29,7 @@ if (again) try { last = JSON.parse(sessionStorage.getItem('view')); } catch { /*
 for (const e of ['pagehide', 'visibilitychange']) addEventListener(e, () => { try { sessionStorage.setItem('view', JSON.stringify([style, tones, standing()])); } catch { /* as above */ } });
 
 // step: where the visitor walks, in stops; now: the section in front, near: the stop in front, told: its text is shown
-let scene = null, hall = null, apps = null, style = STYLES[0][0], kept = 0, step = 0, now = 0, near = 0, told = true, front = -1, telling = 0;
+let scene = null, hall = null, apps = null, style = STYLES[0][0], step = 0, now = 0, near = 0, told = true, front = -1, telling = 0;
 const sections = [...document.querySelectorAll('section')], links = [...$('#index').children], places = stops(sections), items = Object.fromEntries([...works, ...tools].map((w) => [w.id, w]));
 const marks = accents(places.list, still), figures = flatFigures([...document.querySelectorAll('.drawing canvas')], still);
 // The clip of a work that can be heard: in the open window, on the wall, on its device or on the page
@@ -58,26 +58,25 @@ function setTone(tone) {
   apps?.tone(tone === 'dark', ink); title.tone(tone === 'dark', ink); proof.tone(tone === 'dark', ink); $('meta[name=theme-color]')?.setAttribute('content', css.getPropertyValue('--bg'));
   $('#tone').title = t(tone === 'dark' ? ui.toLight : ui.toDark); $('#tone').setAttribute('aria-label', $('#tone').title);
 }
-// The stop a reader is at, so that another style opens at the same place
+// The stop a reader is at. In a section with several, it is the one nearest to the middle of the window.
 function standing() {
-  if (style === 'corridor') return near; const from = places.first[now], own = places.list.slice(from, from + places.list[from].of), boxes = own.map(({ el }) => el.getBoundingClientRect());
-  // The stop one came from, as long as it can still be seen; else the one nearest to the middle.
-  if (places.list[kept].n === now) { const { top, bottom } = boxes[kept - from]; if (style === 'hand' || own.length < 2 || (top > -9 && bottom < innerHeight + 9)) return kept; } else if (style === 'hand' || own.length < 2) return from;
-  const away = boxes.map((r) => Math.abs((r.top + r.bottom - innerHeight) / 2)); return from + away.indexOf(Math.min(...away));
+  if (style === 'corridor') return near; const from = places.first[now], own = places.list.slice(from, from + places.list[from].of); if (style === 'hand' || own.length < 2) return from;
+  const away = own.map(({ el }) => { const { top, bottom } = el.getBoundingClientRect(); return Math.abs(top + bottom - innerHeight); }); return from + away.indexOf(Math.min(...away));
 }
 function stand(stop, behavior = 'instant') {
   const { section, el, k } = places.list[stop];
   if (style === 'corridor') scrollTo({ top: places.top(places.list[stop]), behavior }); else if (style === 'plain' && k && section.offsetHeight > innerHeight * 1.04) el.scrollIntoView({ block: el.offsetHeight > innerHeight * 0.8 ? 'start' : 'center', behavior }); else section.scrollIntoView({ behavior });
 }
-function setStyle(id) {
-  kept = standing(); voice.off();
+// Another style starts at its beginning, because each one has an opening of its own.
+function setStyle(id, stop = 0) {
+  voice.off(); body.classList.add('fresh'); // no text of the old style fades out over the new one
   style = body.dataset.style = id; $('#hint').textContent = t(ui.hint[id] ?? '');
   document.querySelectorAll('#styles button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === id));
   // Only in the corridor does every step of a section travel by itself; elsewhere it takes the distance of its section.
   if (id === 'corridor') enter(); else for (const { el, of } of places.list) if (of > 1) { el.style.removeProperty('--d'); el.classList.remove('here', 'gone'); }
-  fillHeadline(id); stand(kept); place.note();
+  fillHeadline(id); stand(stop); step = stop; place.note(); // the hall opens at this step, without a walk from the old one
   setTone(tones[id] ?? STYLES.find(([name]) => name === id)[2]); paper.show(id === 'hand'); depth.show(id === 'plain'); roll?.show(id === 'plain'); scene?.show(id); apps?.show(id !== 'corridor'); figures.show(id !== 'corridor', id === 'plain'); title.show(id === 'plain'); proof.show(id !== 'corridor');
-  onScroll(); emphasise();
+  onScroll(); void body.offsetWidth; body.classList.remove('fresh'); emphasise();
 }
 function speak(code) {
   voice.off(); title.shut(); proof.shut(); setLanguage(code, true); marks.rest(); fill(); onScroll(); emphasise();
@@ -118,7 +117,7 @@ async function goTo(item) {
 }
 function tip(w) { $('#tip').classList.toggle('on', !!w); if (w) { $('#tip').style.setProperty('--angle', w.angle); $('#tip span').innerHTML = t(ui.open)(t(w.title)); } }
 
-$('#styles').addEventListener('click', (e) => { if (e.target.dataset.id) setStyle(e.target.dataset.id); });
+$('#styles').addEventListener('click', (e) => { const { id } = e.target.dataset; if (id && id !== style) setStyle(id); });
 $('#lang').addEventListener('click', (e) => { if (e.target.dataset.lang) speak(e.target.dataset.lang); });
 $('#tone').addEventListener('click', () => setTone(body.dataset.tone === 'dark' ? 'light' : 'dark'));
 $('#main').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b && !e.target.closest('[data-sound]')) sheet.open(items[b.dataset.open]); else if (e.target.closest('[data-more]')) past.open(); });
@@ -140,7 +139,7 @@ const world = () => import('./hall/stage.js');
 function enter() {
   hall ??= world().then(({ stage }) => stage($('#gl'), { still, stepNow: () => step, onHover: tip, onOpen: sheet.open, onWord: proof.press, onWalk: travel }))
     .then((s) => { scene = s; setTone(body.dataset.tone); s.speak(); s.show(style); body.classList.add('hall'); })
-    .catch((e) => { console.warn('3D unavailable', e); Object.assign($('[data-id=corridor]'), { disabled: true, title: t(ui.flat) }); if (style === 'corridor') setStyle('plain'); });
+    .catch((e) => { console.warn('3D unavailable', e); Object.assign($('[data-id=corridor]'), { disabled: true, title: t(ui.flat) }); if (style === 'corridor') setStyle('plain', standing()); });
 }
 for (const e of ['pointerenter', 'focus']) $('[data-id=corridor]').addEventListener(e, () => world().catch(() => {}), { once: true });
 // The devices come after everything the first screen needs.
