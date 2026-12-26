@@ -1,0 +1,75 @@
+/* The new sections on low windows, tablets and phones. */
+
+/* A swipe comes to rest at every step, not only at every section. */
+@media(hover:none) and (pointer:coarse){
+  [data-style=corridor] .chapter:has(.step):not(#end){height:calc(var(--steps)*65vh);height:calc(var(--steps)*65svh);scroll-snap-align:none}
+  [data-style=corridor] .pad{display:block;position:absolute;left:0;top:calc(100%*var(--k)/var(--steps));width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+}
+
+/* Hand: a low window gets smaller type before the sheet grows longer than the window. */
+@media(max-height:820px) and (min-width:761px){
+  [data-style=hand] .chapter .copy{padding:76px var(--pad) 26px;gap:22px}[data-style=hand] .chapter .title h2{font-size:clamp(28px,3.7vw,46px)}:is(:lang(ja),:lang(ko)) [data-style=hand] .chapter .title h2{font-size:clamp(26px,3.3vw,42px)}
+  [data-style=hand] .title:has(.note,.legend){grid-template-columns:auto minmax(0,25rem);justify-content:space-between}[data-style=hand] .drawing{aspect-ratio:2/1}[data-style=hand] .case{gap:8px;padding-top:8px}[data-style=hand] .desk{padding-bottom:12px}
+}
+@media(max-height:680px) and (min-width:1041px){[data-style=hand] .drawing{aspect-ratio:9/4}}
+@media(max-width:1040px){
+  [data-style=hand] #index [aria-current=true]{--tick:16px}
+  [data-style=hand] #enterprise .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}[data-style=hand] .case .lead{max-width:none}
+  [data-style=hand] #career .steps{display:grid;gap:clamp(12px,2.2vh,22px)}[data-style=hand] .job .fig{display:flex;align-items:baseline;gap:6px}[data-style=hand] .job{grid-template:auto/minmax(0,5fr) minmax(0,7fr);gap:0 28px;border-top:1px solid var(--line);padding-top:14px}[data-style=hand] .squares{margin-bottom:0}[data-style=hand] .squares i{flex:0 0 22px}[data-style=hand] .job .more{max-width:none;padding:0}
+}
+
+/* Upright tablets: the four cases on one page. */
+@media(min-width:761px) and (max-width:1040px){[data-style=hand] #enterprise .steps{gap:28px 32px}[data-style=hand] .drawing{aspect-ratio:9/4}[data-style=hand] .title:has(.note){grid-template-columns:auto minmax(0,19rem)}}
+
+/* Upright, the side walls are too narrow for words, so they stand in the text as well. */
+@media(max-aspect-ratio:1/1){
+  [data-style=corridor] .groups{align-items:start;gap:16px 28px}[data-style=corridor] .group ul{position:static;width:auto;height:auto;overflow:visible;clip-path:none;margin-top:4px;font-size:15px;line-height:1.55}[data-style=corridor] .group li{font-weight:300}
+}
+
+@media(max-width:760px) and (max-aspect-ratio:1/1){
+  #more .sheet{padding:22px 18px}#more li{grid-template-columns:minmax(0,1fr);gap:0}
+  /* Corridor: the title below the header, the step at the foot, the hall between them. */
+  [data-style=corridor] .chapter .copy{background:none;padding:112px 16px 0}[data-style=corridor] .title h2{font-size:21px}[data-style=corridor] :is(.note,.legend){font-size:12.5px;padding-right:12px}
+  [data-style=corridor] :is(.step,.groups){margin:0 -16px;padding:88px 16px 22px;background:linear-gradient(transparent,var(--bg) 88px)}[data-style=corridor] .step{grid-template-columns:minmax(0,1fr);gap:10px}[data-style=corridor] .groups::before{content:none}[data-style=corridor] .groups.groups{padding-right:38px}
+  [data-style=corridor] .case h3{font-size:clamp(26px,8.2vw,36px)}[data-style=corridor] .desk .fig strong{font-size:58px}[data-style=corridor] .desk .fig{display:flex;align-items:baseline;gap:12px;font-size:15px}[data-style=corridor] .desk .label{margin:0}
+  [data-style=corridor] .tool{grid-template-columns:minmax(0,1fr) auto}[data-style=corridor] .tool h3{font-size:18px}
+  [data-style=corridor] .groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}[data-style=corridor] .group h3{font-size:14px}[data-style=corridor] .group ul{margin-top:3px;font-size:13px;line-height:1.5}[data-style=corridor] .group li{display:inline}[data-style=corridor] .group li:not(:last-child)::after{content:"\a0· ";color:var(--soft)}
+
+  /* Hand: one column. */
+  [data-style=hand] .chapter .copy{padding:118px 16px 40px;gap:26px;align-items:stretch;justify-content:flex-start}[data-style=hand] .title{grid-template-columns:minmax(0,1fr);gap:12px}[data-style=hand] .legend{justify-self:start}[data-style=hand] .chapter .title h2{font-size:clamp(34px,10vw,46px);order:0}[data-style=hand] .chapter .kind{order:0}
+  [data-style=hand] #enterprise .steps{grid-template-columns:minmax(0,1fr);gap:34px}[data-style=hand] .case h3{font-size:25px}[data-style=hand] .case .lead{font-size:16px}
+  [data-style=hand] .note{font-size:12.5px;line-height:1.45;text-wrap:pretty}:lang(ja) [data-style=hand] .chapter .title h2{font-size:clamp(28px,8.9vw,42px)}
+  /* One swipe, one case: the first has the window below the title, the others the window below the header to themselves. */
+  [data-style=hand] .case.case{min-height:calc(100svh - var(--clear,108px) - 12px);justify-content:center;gap:clamp(8px,2.2svh,22px)}[data-style=hand] .case.case:first-child{min-height:calc(100svh - var(--head,262px) - 12px);gap:clamp(7px,1.5svh,20px)}[data-style=hand] #enterprise .copy{padding-bottom:12px}
+  [data-style=hand] .case.case .drawing{flex:1 1 0;width:calc(100% + 32px);min-height:24svh;max-height:82vw;margin:0 -16px;aspect-ratio:auto}[data-style=hand] .case.case:first-child .drawing{min-height:92px}[data-style=hand] .case.case h3{font-size:clamp(24px,min(8.4vw,3.9svh),36px)}[data-style=hand] .case.case .lead{font-size:clamp(15px,2.15svh,18px)}
+  [data-style=hand] .desk{grid-template-columns:minmax(0,1fr);gap:12px}[data-style=hand] .desk .fig{display:flex;align-items:baseline;gap:12px}[data-style=hand] .desk .fig strong{font-size:52px}[data-style=hand] .desk .more{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}[data-style=hand] .tool .media{width:auto;min-height:0;max-height:none;height:auto;aspect-ratio:3/2}[data-style=hand] .desk .tool:first-child:nth-last-child(odd){grid-column:1/-1}
+  /* Three tools on the first screen and four on the second: the pictures take the room that is left. */
+  [data-style=hand] .desk{grid-template-rows:auto minmax(0,1fr);padding-bottom:0}[data-style=hand] .desk:first-child{min-height:calc(100svh - var(--head,262px) - 14px);margin-bottom:26px}[data-style=hand] .desk+.desk{min-height:calc(100svh - var(--clear,108px) - 12px)}
+  [data-style=hand] #tools .copy{padding-bottom:12px}[data-style=hand] .desk .tool{display:flex;flex-direction:column}[data-style=hand] .desk .tool .media{flex:none;width:100%}[data-style=hand] .desk:first-child .more{grid-template-rows:minmax(0,1fr) auto}[data-style=hand] .desk:first-child .tool .kind{display:none}
+  [data-style=hand] .desk .tool:first-child:nth-last-child(odd) .media{flex:1 1 0;min-height:100px;max-height:78vw;aspect-ratio:auto}
+  [data-style=hand] .desk+.desk .more{grid-template-rows:repeat(2,minmax(100px,1fr) auto auto auto);gap:0 14px}[data-style=hand] .desk+.desk .tool{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+  [data-style=hand] .desk+.desk .tool .media{contain:size;aspect-ratio:auto}[data-style=hand] .desk+.desk .tool:nth-child(-n+2) .visit{margin-bottom:22px}
+  [data-style=hand] #skills .copy{gap:clamp(12px,2.6svh,26px);padding-bottom:12px}
+  [data-style=hand] .job{grid-template:auto auto/minmax(0,1fr);gap:12px}[data-style=hand] .job .fig strong{font-size:46px}[data-style=hand] .job .more{max-width:32rem}[data-style=hand] .job .solid{place-self:auto}
+}
+
+/* A small phone: the marks of the navigation stand closer. */
+@media(max-width:760px) and (max-aspect-ratio:1/1) and (max-height:780px){#index a{min-height:24px}}
+@media(max-width:760px) and (max-aspect-ratio:1/1) and (max-height:700px){
+  /* The works and the profile fit a low window: the picture gives way first. */
+  [data-style=hand] .copy{padding-bottom:16px}[data-style=hand] .media{min-height:112px}[data-style=hand] #splat .media{flex:1 1 0;aspect-ratio:auto;max-height:62.5vw}[data-style=hand] .fig strong{font-size:46px}
+  [data-style=hand] #end .copy{gap:10px;padding-top:112px}[data-style=hand] .me img{width:84px;height:84px}[data-style=hand] #end h2{font-size:min(13.4vw,60px)}[data-style=hand] .credits{gap:2px 28px}
+  [data-style=hand] .chapter .copy{padding-top:112px;gap:16px}[data-style=hand] .title{gap:8px}
+  [data-style=hand] .job{gap:8px;padding-top:10px}[data-style=hand] .job .fig strong{font-size:38px}[data-style=hand] .job .squares i{flex-basis:15px}[data-style=hand] .job .text{font-size:14.5px;line-height:1.42}
+}
+/* With the bars of the browser a phone is this low: the first tool has the first screen to itself. */
+@media(max-width:760px) and (max-aspect-ratio:1/1) and (max-height:799px){[data-style=hand] .desk .tool:first-child:nth-last-child(odd){min-height:calc(100svh - var(--head,262px) - 108px)}}
+
+/* A phone held sideways */
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+  [data-style=corridor] #index span{display:none}[data-style=corridor] #index{right:6px}[data-style=corridor] #index [aria-current=true]{--tick:18px}
+  [data-style=corridor] .chapter .copy{padding:62px var(--pad) 14px}[data-style=corridor] .title h2{font-size:18px}[data-style=corridor] :is(.note,.legend){display:none}[data-style=corridor] .step{gap:10px 32px;padding-right:18px}[data-style=corridor] .case h3{font-size:min(4.4vw,32px)}[data-style=corridor] .desk .fig strong{font-size:52px}
+  [data-style=corridor] .chapter .more{gap:6px}[data-style=corridor] .tool{padding:0}[data-style=corridor] .tool h3{font-size:16px}
+  [data-style=hand] .chapter .copy{padding-top:66px}
+}
+@media(prefers-reduced-motion:reduce){[data-style=corridor] .step.here{transform:none}}

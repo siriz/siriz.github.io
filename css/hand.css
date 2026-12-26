@@ -1,0 +1,83 @@
+/* Hand: paper pages, each laid out differently, in black and one quiet ink per page. */
+body[data-style=hand]{--bg:#f4f4f3;--ink:#141212;--soft:#5d5856;--line:#14121252;--red:#b23a2e}.met body[data-style=hand]{cursor:grab}.shy body{touch-action:none}
+body[data-style=hand][data-tone=dark]{--bg:#0f0d0d;--ink:#f1efec;--soft:#a8a29e;--line:#f1efec4d;--red:#e59584}
+html.paged{scroll-snap-type:y mandatory}[data-style=hand] header::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;background:linear-gradient(var(--bg) 84%,transparent);opacity:0;transition:opacity .2s}.within[data-style=hand] header::before{opacity:1}
+.rest{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}@media(prefers-reduced-motion:no-preference){html:has([data-style=hand]){overscroll-behavior-y:none}}.grip body[data-style=hand]{cursor:grabbing}
+[data-style=hand] #hand{display:block}[data-style=hand] #gl{display:none}[data-style=hand] :is(#start,#end){--accent:var(--red)}
+[data-style=hand] section{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;border-top:1px solid var(--line);display:grid;grid-template-rows:minmax(0,1fr)}[data-style=hand] #start{border:0}
+/* On large screens a page keeps the size of a sheet, in the middle of the paper: the pictures stay sharp. */
+[data-style=hand] .copy{position:relative;width:100%;max-width:1280px;height:100%;max-height:900px;margin:auto;display:grid;grid-template:repeat(12,minmax(0,1fr))/repeat(12,minmax(0,1fr));gap:0 18px;padding:86px var(--pad) 36px}
+[data-style=hand] :is(.head,.more,.card,.me,.me>div){display:contents}[data-style=hand] :is(a,button){pointer-events:auto}
+/* While a page is pulled in, its figure and its sentence lag behind the paper and catch up. */
+[data-style=hand] .lead{transform:translateY(calc(max(0,var(--d,0)*-1)*70px))}[data-style=hand] .fig{transform:translateY(calc(max(0,var(--d,0)*-1)*170px))}
+
+[data-style=hand] h2{font-weight:300;font-size:clamp(46px,9.4vw,120px);margin:0 0 0 -.02em;white-space:nowrap}[data-style=hand] #splat h2{font-size:clamp(38px,7.2vw,92px)}
+/* L and H start with more space of their own: pull them onto the line the text below stands on. */
+[data-style=hand] #bridge h2{margin-left:-.083em}[data-style=hand] #end h2{margin-left:-.06em}
+[data-style=hand] :is(.kind,.label,.role,.tags span){font:400 15px/1.35 var(--sans);padding:3px 9px;margin:0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+[data-style=hand] :is(.kind,.role,.tags span){background:var(--ink);color:var(--bg);place-self:start}[data-style=hand] :is(.label,.tags span:last-child){background:var(--accent);color:var(--bg)}
+[data-style=hand] .lead{font-weight:400;align-self:start}[data-style=hand] .fig strong{display:block;width:max-content;font-size:clamp(48px,7.4vw,95px);margin-bottom:10px}[data-style=hand] .label{display:inline}
+[data-style=hand] .solid{place-self:end start;border-radius:0}
+[data-style=hand] .media{pointer-events:auto;display:block;min-height:0;align-self:stretch}[data-style=hand] .media>*{object-fit:contain;object-position:0 0}[data-style=hand] #via .media{place-self:end;height:100%;max-width:100%;aspect-ratio:1458/1080}[data-style=hand] #via .media>*{object-fit:cover;object-position:50% 50%}[data-style=hand] .sound{border-radius:0}
+[data-style=hand] :is(#bridge,#tempo) .media{height:100%;width:auto;justify-self:start;aspect-ratio:442/900}[data-style=hand] #tempo .media{aspect-ratio:720/1606}
+[data-style=hand] #index{right:8px}[data-style=hand] #index a{--tick:10px}[data-style=hand] #index [aria-current=true]{--tick:24px}
+@media(max-width:1679px){[data-style=hand] #index a:not(:hover,:focus-visible) span{opacity:0;pointer-events:none}}@media(min-width:1680px){[data-style=hand] #index{right:var(--pad)}}
+@media(min-height:1000px){[data-style=hand] .copy{padding-block:60px}}
+
+[data-style=hand] h1{grid-area:2/1/10/13;font-weight:300;font-size:min(var(--h1),110px)}:is(:lang(ja),:lang(ko)) [data-style=hand] h1{font-size:min(var(--h1),87px)}
+[data-style=hand] .tags{display:grid;gap:5px;justify-items:start;grid-area:10/1/13/5;align-self:end}[data-style=hand] .best{grid-area:10/10/13/13;align-self:end}[data-style=hand] section{position:relative}[data-style=hand] main{overflow:clip}
+/* The first page only invites. The hand stays a secret until the page is touched or turned; .met marks that moment. */
+[data-style=hand] .lure{display:grid;justify-items:center;position:absolute;z-index:1;left:50%;width:max-content;bottom:32px;transform:translateX(-50%);margin:0;text-align:center;font-size:18px;line-height:1.45;white-space:nowrap}.lure b{font-weight:800}.lure i{font-style:normal;font-weight:300;font-size:15px}
+.lure span{grid-area:2/1;display:grid;transition:opacity .12s,visibility .12s}.lure span+span,.met .lure span{opacity:0;visibility:hidden}.met .lure span+span{opacity:1;visibility:visible;transition:opacity .4s .2s;background:var(--bg);box-shadow:0 0 7px 7px var(--bg)}
+.lure svg{width:120px;height:120px;overflow:visible;margin-bottom:-22px}.near{opacity:0}.spot{fill:var(--red)}.ring{fill:none;stroke:var(--red);stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:0}.wake{fill:none;stroke:var(--red);stroke-width:18;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0}
+.on .near{animation:near 2s infinite}.on .spot{animation:press 2s infinite}.on .ring{animation:ring 2s infinite}.met .on .near,.met .on .ring{animation:none}.met .on .spot{animation:lift 2s infinite}.met .on .wake{animation:wake 2s infinite}
+@keyframes near{0%,75%,to{opacity:0;transform:scale(2)}25%{opacity:.42;transform:scale(.8)}}@keyframes press{0%,17%,42%,to{transform:none}25%{transform:scale(.66)}}@keyframes ring{0%,24%{opacity:0;transform:none}25%{opacity:1}75%,to{opacity:0;transform:scale(4.6)}}
+@keyframes lift{0%{opacity:0;transform:scale(1.5)}10%,22%{opacity:1;transform:none}60%,70%{opacity:1;transform:translateY(-54px)}85%,to{opacity:0;transform:translateY(-54px)}}@keyframes wake{0%,22%{opacity:.28;stroke-dashoffset:1}60%{opacity:.28;stroke-dashoffset:0}80%,to{opacity:0;stroke-dashoffset:0}}
+/* Five prints on the paper: hidden under the hand, there when it lifts, and gone after a while */
+.prints{position:absolute;overflow:visible;fill:none;stroke:var(--red);stroke-linecap:round;animation:prints 4.6s both}@keyframes prints{0%,62%{opacity:1}to{opacity:0}}
+/* The table under the paper: it shows where the first or the last page is pulled out of place. */
+#bed{display:none}[data-style=hand] #bed.open{display:block;position:fixed;inset:0 0 auto;z-index:1;height:50vh;pointer-events:none;border-bottom:1px solid var(--line);background:linear-gradient(transparent calc(100% - 24px),#0000002e),color-mix(in oklab,var(--bg),var(--ink) 11%)}#bed.open~main section{border-color:transparent}
+#via{--h:1/1/4/6;--k:1/6/2/13;--l:2/6/4/13;--m:4/5/13/13;--f:6/1/10/5;--o:11/1/13/5}
+#splat{--h:9/3/12/13;--k:1/9/2/13;--l:2/9/5/13;--m:1/1/9/9;--f:5/9/9/13;--o:11/1/13/4}
+#bridge{--h:4/1/7/9;--k:3/1/4/7;--l:8/1/11/5;--m:1/9/13/12;--f:8/5/12/9;--o:11/1/13/5}
+#tempo{--h:1/6/4/13;--k:5/6/6/12;--l:6/6/9/11;--m:1/2/13/5;--f:8/9/12/13;--o:11/6/13/9}
+/* On their devices the apps have the whole sheet behind the text. */
+[data-style=hand] .copy{isolation:isolate}.solids #bridge:not(:has(.only)){--k:1/1/2/7;--h:2/1/5/9;--m:1/9/13/13;--l:9/1/11/5;--f:9/5/12/9;--o:11/1/13/5}.solids #tempo:not(:has(.only)){--m:1/1/13/5;--h:1/7/4/13;--k:4/7/5/13;--l:5/9/8/13;--f:8/9/11/13;--o:11/9/13/13}
+[data-style=hand] :is(#bridge,#tempo) .deep.media{position:static;width:auto;height:auto;aspect-ratio:auto;justify-self:stretch}[data-style=hand] .media.deep .device{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;--cut:1;--spread:.45;--level:-.025}
+[data-style=hand] #bridge .media>.device{--phone:.27 -.035 .82}[data-style=hand] #tempo .media>.device{--phone:-.3 -.035 .82;--watch:.03 -.17 .33;--level:-.045}
+[data-style=hand] section:not(#end) h2{grid-area:var(--h)}[data-style=hand] .kind{grid-area:var(--k)}[data-style=hand] .lead{grid-area:var(--l)}[data-style=hand] .media{grid-area:var(--m)}[data-style=hand] .fig{grid-area:var(--f)}[data-style=hand] .more .solid{grid-area:var(--o)}
+[data-style=hand] #splat h2{justify-self:end;align-self:center}[data-style=hand] #splat .fig strong{font-size:clamp(44px,6.2vw,79px)}
+[data-style=hand] dialog h2{margin-top:10px;font-size:clamp(32px,3.5vw,46px);white-space:normal;overflow-wrap:anywhere}[data-style=hand] dialog .kind{width:fit-content;background:var(--accent)}
+
+/* The last page: the portrait printed in black on the paper */
+[data-style=hand] #end h2{grid-area:1/1/6/10;font-size:clamp(46px,min(8.6vw,14.5vh),110px);line-height:.92;letter-spacing:-.045em;white-space:normal;max-width:5em}
+[data-style=hand] .me img{grid-area:1/9/6/13;justify-self:end;width:clamp(104px,13vw,168px);height:auto;filter:grayscale(1) contrast(1.08)}
+[data-style=hand] .role{grid-area:6/1/7/9}[data-style=hand] .credits{grid-area:7/1/11/8;align-self:center;display:grid;grid-template-columns:auto auto;justify-content:start;gap:8px 48px}[data-style=hand] .credits b{color:var(--accent)}[data-style=hand] .credits .swap{color:var(--accent)}
+[data-style=hand] .links{grid-area:7/9/11/13;align-self:center;justify-self:end}[data-style=hand] .refs{grid-area:11/1/13/13;align-self:end}
+
+/* A tablet held upright: the phone screens take their size from the width. */
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+  #bridge{--m:1/8/13/13;--h:4/1/6/8;--l:6/1/8/8;--f:8/1/11/8}#tempo{--m:1/1/13/6;--h:2/7/5/13;--k:5/7/6/13;--l:6/7/9/13;--f:9/7/12/13;--o:11/7/13/13}
+  [data-style=hand] :is(#bridge,#tempo) .media{width:100%;height:auto;align-self:center}
+  .solids #bridge:not(:has(.only)){--h:2/1/4/9;--m:3/8/13/13;--l:8/1/10/7;--f:10/1/12/7;--o:12/1/13/6}.solids #tempo:not(:has(.only)){--m:1/1/11/6;--h:1/7/3/13;--k:3/7/4/13;--l:4/7/7/13;--f:8/9/11/13;--o:11/9/13/13}
+  [data-style=hand] #bridge .media>.device{--phone:.25 -.06 .76;--spread:.4;--level:0}[data-style=hand] #tempo .media>.device{--phone:-.28 .05 .7;--watch:.03 -.27 .2;--level:0}
+}
+@media(max-width:760px) and (max-aspect-ratio:1/1){
+  [data-style=hand] #index{right:3px}[data-style=hand] #index a{--tick:5px}[data-style=hand] #index [aria-current=true]{--tick:10px}
+  [data-style=hand] section{height:auto;min-height:100vh;min-height:100svh;display:flex}[data-style=hand] .copy{flex:1;height:auto;max-height:none;margin:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;padding:118px 16px 24px}
+  [data-style=hand] section h2,[data-style=hand] #splat h2{overflow-wrap:anywhere;white-space:normal;font-size:clamp(36px,11vw,60px)}[data-style=hand] #splat h2{align-self:auto}[data-style=hand] .fig strong{font-size:52px}
+  [data-style=hand] .kind{order:-2}[data-style=hand] h2{order:-1}[data-style=hand] section .media>*{object-fit:cover;object-position:35% 50%}[data-style=hand] .media{flex:1 1 0;min-height:200px;max-height:46svh;width:84%}[data-style=hand] #splat .media{flex:none;width:100%;aspect-ratio:16/10}
+  [data-style=hand] :is(#bridge,#tempo) .media{height:auto}[data-style=hand] :is(#via,#bridge) .media{align-self:flex-end}[data-style=hand] #tempo .media{align-self:flex-start}[data-style=hand] :is(.solid,.kind,.role){place-self:auto}[data-style=hand] h1{margin:auto 0 0}[data-style=hand] .tags{align-self:flex-start;margin:12px 0 0}[data-style=hand] .best{align-self:flex-start;margin:4px 0 auto}[data-style=hand] #start .copy{padding-bottom:172px}[data-style=hand] .lure{bottom:26px}
+  /* The device takes the room between the title and the text, and a little more. */
+  [data-style=hand] :is(#bridge,#tempo) .deep.media{position:relative;width:100%;max-height:50svh;align-self:stretch}[data-style=hand] .media.deep .device{inset:-9% -16px auto;width:calc(100% + 32px);height:118%;--cut:.5}
+  [data-style=hand] #bridge .media>.device{--phone:.14 0 .82}[data-style=hand] #tempo .media>.device{--phone:-.19 0 .82;--watch:.24 -.16 .3}
+  [data-style=hand] #end .copy{justify-content:flex-start;gap:16px}[data-style=hand] .me img{width:112px;align-self:flex-start;order:-3}[data-style=hand] #end h2{font-size:clamp(46px,15vw,72px);max-width:none}[data-style=hand] .credits{align-self:auto;gap:8px 28px}[data-style=hand] .links{align-self:auto}[data-style=hand] .refs{margin-top:auto;width:100%;align-self:auto}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+  [data-style=hand] .media .sound{left:12px;top:auto;bottom:12px}
+  [data-style=hand] .copy{padding:66px var(--pad) 14px}[data-style=hand] h1{--h1:min(8vw,64px)}[data-style=hand] section h2,[data-style=hand] #splat h2{font-size:min(8vw,52px)}[data-style=hand] :is(.kind,.label,.role,.tags span){font-size:13px;padding:2px 7px}[data-style=hand] .fig strong{font-size:34px;margin-bottom:4px}
+  [data-style=hand] #bridge .media>.device{--phone:.27 -.07 .74}[data-style=hand] #tempo .media>.device{--phone:-.3 -.07 .74;--watch:-.04 -.15 .3;--motif:0}
+  [data-style=hand] .lure{bottom:10px;font-size:16px}.lure i{font-size:14px}.lure svg{width:84px;height:84px;margin-bottom:-14px}[data-style=hand] .me img{width:96px}[data-style=hand] #end h2{font-size:min(7vw,58px)}[data-style=hand] .credits{gap:2px 32px}
+}
+/* Without motion there is no hand: the page scrolls, and says so. */
+@media(prefers-reduced-motion:reduce){[data-style=hand] :is(.lead,.fig){transform:none}[data-style=hand] .lure{display:none}[data-style=hand] .down{display:grid;bottom:36px}}

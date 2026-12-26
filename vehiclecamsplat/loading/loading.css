@@ -1,0 +1,65 @@
+/* The cover while the 3D view is on its way. Only with .load on <html>, which the page sets; without it the cover stays as it was. */
+.load #cover { --words: clamp(24px, 3vw, 46px); --foot: 60px; --side: calc(var(--gap) + 12px); }
+.load #cover picture { display: none; }
+#cover .load-view { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s; touch-action: none; }
+#cover.load-on .load-view { opacity: 1; }
+.load #cover::after { background: linear-gradient(#0a0d1299, #0a0d1200 16% 52%, #0a0d12d9 86%, #0a0d12f2), radial-gradient(90% 90% at 0 100%, #0a0d12cc 12%, #0a0d1200 62%); }
+
+.load #cover-text {
+  left: calc(var(--side) + env(safe-area-inset-left)); right: calc(var(--side) + env(safe-area-inset-right)); bottom: calc(var(--gap) + var(--foot) + 26px + env(safe-area-inset-bottom)); padding: 0;
+  display: grid; grid: "title title" auto "words number" minmax(calc(var(--words) * 3.66), auto) "note status" auto / 1fr auto; gap: 0 24px; align-items: end; justify-items: start; text-align: left; text-wrap: pretty;
+}
+.load #cover-text h1 { grid-area: title; font-size: 14px; font-weight: 650; display: flex; align-items: center; gap: 9px; margin: 0 0 14px; }
+.load #cover-text h1::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.load #cover-text > p[data-i18n] { display: none; }
+.load #cover-bar { position: absolute; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); }
+
+#cover-text .load-words { grid-area: words; max-width: none; font-size: var(--words); line-height: 1.22; font-weight: 300; letter-spacing: -0.01em; color: #e6ebf2; animation: load-in 0.5s; }
+.load-words span { display: block; opacity: 0.45; transition: opacity 0.4s; }
+.load-words span.past { opacity: 0.75; }
+.load-words span.on { opacity: 1; font-weight: 700; }
+#cover-text .load-number { grid-area: number; justify-self: end; display: flex; font-size: clamp(96px, 14vw, 216px); line-height: 0.74; font-weight: 200; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: #f3f6fb; animation: load-in 0.5s; }
+.load-number b { font-weight: inherit; }
+.load-number i { font-style: normal; font-size: 0.24em; line-height: 1; font-weight: 600; letter-spacing: 0; color: var(--accent); margin-left: 0.2em; }
+@keyframes load-in { from { opacity: 0; } }
+
+.load #cover-status { grid-area: status; justify-self: end; text-align: right; margin-top: 16px; font-size: 13px; color: #c6cfdb; }
+.load #cover-note { grid-area: note; margin-top: 16px; font-size: 13px; }
+.load #cover-go { grid-area: number; justify-self: end; margin: 0; }
+#cover.ask .load-number, #cover.ask .load-road span { display: none; }
+
+.load-road { position: absolute; left: calc(var(--gap) + env(safe-area-inset-left)); right: calc(var(--gap) + env(safe-area-inset-right)); bottom: calc(var(--gap) + env(safe-area-inset-bottom)); height: var(--foot); z-index: 1; transform-origin: 0 0; animation: load-in 0.5s; }
+.load-road svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.load-road path { vector-effect: non-scaling-stroke; fill: none; }
+.load-road .back .line { stroke: #ffffff38; stroke-width: 1; }
+.load-road .back .area { fill: #ffffff0a; }
+.load-road .front .line { stroke: var(--accent); stroke-width: 1.5; }
+.load-road .front .area { fill: #7cf5c42e; }
+.load-road i { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px #7cf5c42e; }
+.load-road span { position: absolute; transform: translate(12px, -26px); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; }
+.load-road span.left { transform: translate(calc(-100% - 12px), -26px); }
+
+.load #cover-foot { top: calc(var(--gap) + 8px + env(safe-area-inset-top)); bottom: auto; padding: 0 var(--side); justify-content: space-between; }
+/* When a file did not arrive, the photos stay where they are and the reason takes the place of the sentence. */
+.load #cover.failed .load-words, .load #cover.failed .load-number, .load #cover.failed .load-road { display: none; }
+.load #cover.failed #cover-status { grid-area: words; justify-self: start; text-align: left; margin: 0; max-width: 30em; font-size: 17px; line-height: 1.55; color: var(--text); overflow-wrap: anywhere; }
+
+@media (width <= 760px), (height <= 480px) { .load #cover { --foot: 52px; } #cover-text .load-number { font-size: clamp(76px, 22vw, 120px); } }
+@media (height <= 480px) { .load #cover::after { background: linear-gradient(#0a0d1299, #0a0d1200 24% 60%, #0a0d12d9), linear-gradient(90deg, #0a0d12e0 18%, #0a0d1200 52%); } }
+
+/* The words go first, the picture passes into the 3D view. */
+.load #cover.gone #cover-text, .load #cover.gone #cover-foot { opacity: 0; transition: opacity 0.2s; }
+
+/* Upright phones: the sentence above the picture, the number below it. */
+@media (width <= 760px) and (height > 480px) {
+  .load #cover { --words: clamp(25px, 7.4vw, 34px); }
+  .load:lang(en) #cover { --words: clamp(19px, 6vw, 34px); } /* each part of the English sentence stays on one line, light or bold */
+  .load #cover::after { background: linear-gradient(#0a0d12f2, #0a0d12c2 20%, #0a0d1200 36% 60%, #0a0d12e0 84%, #0a0d12f2); }
+  .load #cover-text { top: calc(var(--gap) + 60px + env(safe-area-inset-top)); grid: "title title" auto "words words" 1fr "note number" auto "status status" auto / 1fr auto; }
+  .load #cover-text .load-words { align-self: start; }
+  .load #cover-note { margin: 0; font-size: 12.5px; line-height: 1.5; max-width: 14em; }
+  .load #cover.ask #cover-text, .load #cover.failed #cover-text { grid: "title title" auto "words words" 1fr "note note" auto "number number" auto / 1fr auto; }
+  .load #cover.ask #cover-note { font-size: 13px; max-width: none; }
+  .load #cover.failed #cover-status { grid-area: note; font-size: 15px; }
+  .load #cover.ask #cover-go, .load #cover.failed #cover-go { justify-self: stretch; margin-top: 14px; }
+}

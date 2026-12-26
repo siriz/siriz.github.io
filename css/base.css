@@ -1,0 +1,157 @@
+/* Shared by every style: colours, type, header, emphasis, closing profile and the detail sheet. */
+@font-face{font-family:"Hanken Grotesk";src:url(../fonts/hankengrotesk.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrainsmono.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--cjk:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic";--sans:"Hanken Grotesk",var(--cjk),system-ui,sans-serif;--mono:"JetBrains Mono",var(--cjk),ui-monospace,monospace;
+  --pad:clamp(16px,3.4vw,48px);--out:cubic-bezier(.2,.8,.2,1);--h1:clamp(46px,8.6vw,136px);--h1-line:.95;--h1-space:-.045em;--text-line:1.35}
+:root:lang(ja){--cjk:"Noto Sans JP","Hiragino Sans","Yu Gothic UI";--h1:clamp(38px,6.6vw,104px);--h1-line:1.16;--h1-space:-.01em;--text-line:1.6;line-break:strict;word-break:auto-phrase}
+:root:lang(ja) :is(h1,h2,h3,.role,small,.label){word-break:keep-all} /* titles break only where the words say so, in every browser */
+:root:lang(ko){--h1:clamp(40px,6.8vw,108px);--h1-line:1.14;--h1-space:-.03em;--text-line:1.5;word-break:keep-all}:lang(ko) h1 b{display:inline-block}
+/* Every work has its own hue (--angle); lightness and the low chroma are shared, so none shouts. */
+body{--bg:#060607;--ink:#f4f4f2;--soft:#a5a6aa;--line:#ffffff33;--al:.79;--ac:.1;color-scheme:dark}
+body[data-tone=light]{--bg:#efefee;--ink:#101012;--soft:#55565b;--line:#00000030;--al:.49;--ac:.115;color-scheme:light}
+section,dialog,#tip{--accent:oklch(var(--al) var(--ac) var(--angle))}#start,#end{--accent:var(--ink)}
+
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent}html:has(body:not([data-style=plain])){scrollbar-width:none}html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:clip;transition:background .3s,color .3s}
+button,a{color:inherit;font:inherit}button{cursor:pointer;background:none;border:0;padding:0}p,h1,h2,h3,figure,dl,dd{margin:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}[tabindex="-1"]:focus{outline:0}
+.solid{white-space:nowrap;min-height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:600}.solid :is(b,i){font-weight:inherit;font-style:normal}
+#gl,#hand{position:fixed;inset:0;width:100%;height:100%}#gl{opacity:0;transition:opacity .4s}.hall #gl{opacity:1}#hand{z-index:3;pointer-events:none;display:none}
+
+/* Header: the style, then light or dark, then the language */
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:flex-start;gap:8px 18px;padding:16px var(--pad);transition:opacity .3s}.opened header{opacity:.2}
+.name{margin-right:auto;text-decoration:none;font-weight:800;line-height:1.2;white-space:nowrap}.name small{display:block;white-space:normal;margin-top:2px;font-weight:300;font-size:13px;color:var(--soft)}
+#styles,#lang{display:flex}#lang{border-radius:20px;background:color-mix(in srgb,var(--bg) 82%,transparent)}header button{min-height:40px;font-size:14px;line-height:1}
+#styles{border-radius:20px;background:color-mix(in srgb,var(--bg) 82%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+#styles button{padding:0 16px;border-radius:20px}#styles [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+#tone{width:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 82%,transparent);box-shadow:inset 0 0 0 1px var(--line)}#tone:hover{background:var(--ink);color:var(--bg)}#tone svg{width:20px;transition:transform .4s var(--out)}[data-tone=light] #tone svg{transform:rotate(180deg)}
+#lang button{min-width:36px;padding:0 6px;font:13px/1 var(--mono);color:var(--soft)}#lang [aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+#index{position:fixed;right:var(--pad);top:50%;translate:0 -50%;z-index:4;display:grid;justify-items:end;transition:opacity .2s}
+#index a{--tick:14px;position:relative;display:flex;align-items:center;justify-content:flex-end;min-width:44px;min-height:28px;font:13px var(--mono);text-decoration:none}#index [aria-current=true]{--tick:36px}
+#index a::after{content:"";width:var(--tick);height:2px;background:currentColor;box-shadow:0 0 0 1px var(--bg);transition:width .3s}
+#index span{position:absolute;right:calc(var(--tick) + 8px);padding:3px 9px;border-radius:12px;background:var(--bg);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,right .3s}
+#index :is(a:hover,a:focus-visible,[aria-current=true]) span{opacity:1;pointer-events:auto}
+#hint{position:fixed;right:var(--pad);bottom:20px;z-index:4;font:13px var(--mono);color:var(--soft);transition:opacity .3s}.moved #hint{opacity:0;transition-duration:.12s}
+/* Which browser suits the page: small print at the foot of the first screen, a list with a mouse, one line on touch screens */
+.best{display:grid;font:13px/1.55 var(--mono);color:var(--soft)}.best b{font-weight:700;color:var(--ink)}
+@media(hover:none) and (pointer:coarse){.best{display:flex;flex-wrap:wrap;gap:0 9px}}@media(max-width:760px),(max-height:520px){.best{font-size:12px}}
+#tip{position:fixed;left:0;top:0;z-index:6;display:flex;align-items:center;gap:7px;padding:7px 15px 7px 12px;border-radius:20px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s,transform .12s ease-out}
+#tip.on{opacity:1}#tip>i{width:9px;height:9px;border-radius:50%;background:var(--accent)}#tip b{font-weight:800}#tip span i{font-style:normal}
+.opened :is(.copy,#index,#hint){opacity:0!important;visibility:hidden!important}
+
+/* One section is one work */
+main{position:relative;z-index:2;pointer-events:none}.copy{padding:110px var(--pad) 44px}.on :is(a,button){pointer-events:auto}
+.media,.tags,.count,.bill{display:none}.media{cursor:pointer}.media :is(video,img){display:block;width:100%;height:100%;object-fit:cover}
+.head{display:flex;flex-direction:column;align-items:flex-start}.kind{font:14px/1.5 var(--mono)}
+h1,h2{line-height:.95;letter-spacing:-.045em;font-weight:200;text-wrap:balance}h1{font-size:var(--h1);line-height:var(--h1-line);letter-spacing:var(--h1-space)}h1 b,h2{font-weight:800}:lang(ja) h1{font-feature-settings:"palt"}
+h1,.lead{position:relative}.lead{max-width:30em;font-size:clamp(17px,1.5vw,22px);font-weight:300;line-height:var(--text-line)}.lead b{font-weight:800;color:var(--accent)}
+.fig{font-weight:300;font-size:15px;line-height:1.4}.label{display:block}
+.fig strong{position:relative;display:inline-block;transform-origin:0 80%;font-size:clamp(40px,4.8vw,72px);line-height:1;font-weight:800;letter-spacing:-.04em;white-space:nowrap;color:var(--accent)}.fig i{font-style:normal;font-weight:200;margin-left:.06em}
+
+/* Emphasis: loose characters stand in for the real ones while they change */
+.wait,.fig strong:has(.wait){opacity:0}b.under.under{color:transparent}.swap{position:absolute;inset:0;pointer-events:none}.lead .swap{color:var(--accent)}
+.swap em{position:absolute;display:flex;justify-content:center;font-style:normal;white-space:pre}.swap .draft{color:var(--soft)}h1 .draft{color:var(--ink)}
+
+/* Closing profile, and below it the small print */
+.me{display:flex;align-items:center;gap:24px}.me img{flex:none;width:136px;height:136px}#end h2{font-size:clamp(30px,3.4vw,48px);line-height:1;letter-spacing:-.035em}.role{margin-top:8px;font-weight:300}
+.credits{font:14px/1.6 var(--mono)}.credits dt{color:var(--soft)}.credits dd{position:relative}.credits b{font-weight:800}
+.links{display:flex;gap:26px}.links a{min-height:44px;display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}.links span{text-decoration:underline;text-underline-offset:5px}.links svg{width:22px;height:22px}
+.refs{font:12px/1.6 var(--mono);color:var(--soft);border-top:1px solid var(--line);padding-top:12px}.refs :is(h3,p){display:inline;font-size:inherit;font-weight:400}.refs h3{margin-right:1em;color:var(--ink)}
+.refs dl{margin-top:4px}.refs dl>div{display:flex;gap:0 1em}.refs dt{flex:none;width:5.5em}.refs dd{display:flex;flex-wrap:wrap;gap:0 2em}.refs a{text-underline-offset:3px}
+[data-style=corridor] [data-of=corridor],[data-style=hand] [data-of=hand]{color:var(--ink)}
+
+/* The opening's cue: a wheel at the end of the hall, or a finger on touch screens. One cycle is four beats. */
+#cue{position:fixed;left:0;top:0;z-index:4;display:grid;justify-items:center;gap:8px;pointer-events:none;opacity:0;transition:opacity .25s}#cue.on{opacity:1;transition-duration:.5s}
+#cue p{padding:2px 10px;border-radius:12px;background:var(--bg);font-size:14px;font-weight:300;white-space:nowrap}#cue svg{overflow:visible;height:clamp(58px,8.6vh,96px)}
+#cue.swipe{left:50%;top:56%;translate:-50% -50%;gap:0}#cue.swipe svg{height:min(17vh,150px)}#cue p b{font-weight:800}
+@media(min-height:521px) and (max-height:660px){#cue.wheel{grid-auto-flow:column;align-items:center;gap:2px}#cue.wheel svg{height:42px}}
+/* Hand and Simple: the same sign at the foot of the first screen, as a link to the first work */
+.lure{display:none}.down{display:none;position:absolute;left:50%;transform:translateX(-50%);justify-items:center;gap:6px;font-size:14px;font-weight:300;line-height:1.4;white-space:nowrap;text-decoration:none}.down b{font-weight:800}.down svg{overflow:visible;height:clamp(60px,9vh,84px)}.down.swipe svg{height:clamp(84px,13vh,120px)}
+.on .roll{animation:roll 2s infinite}.on .run{animation:run 2s infinite}.on .run>*{animation:lit 2s infinite}.on .run>:nth-child(2){animation-delay:62.5ms}.on .run>:nth-child(3){animation-delay:125ms}.on .run>:nth-child(4){animation-delay:187.5ms}
+.on .finger{animation:finger 2s infinite}.on .trail{animation:trail 2s infinite}.trail{stroke-dasharray:1;opacity:.32}.finger path{fill:var(--bg)}
+@keyframes roll{0%{transform:none}20%{transform:translateY(13px)}34%,to{transform:none}}@keyframes run{0%{transform:none}20%{transform:translateY(8px)}48%,to{transform:none}}@keyframes lit{0%,60%,to{opacity:1}4%{opacity:.25}20%{opacity:1}}
+@keyframes finger{0%{opacity:0;transform:translateY(6px)}10%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.4,0,.3,1)}42%{opacity:1;transform:translateY(-96px)}54%,to{opacity:0;transform:translateY(-104px)}}
+@keyframes trail{0%,10%{stroke-dashoffset:1;opacity:.32;animation-timing-function:cubic-bezier(.4,0,.3,1)}42%{stroke-dashoffset:0;opacity:.32}62%,to{stroke-dashoffset:0;opacity:0}}
+
+/* The switch for sound sits on the picture that speaks */
+.sound{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 17px 0 13px;border-radius:22px;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--line)}.sound svg{flex:none;width:22px;height:22px}
+.sound[aria-pressed=false] .loud,.sound[aria-pressed=true] .mute{display:none}:is(.media,.shot) .sound{position:absolute;left:16px;top:16px;z-index:2;background:#0a0a0cc7;color:#fff;box-shadow:none}:is(.media,.shot) .sound:hover{background:#0a0a0c}.tool.tool .media>.sound.sound{left:8px;top:auto;bottom:8px}.sound.side{display:none}
+.sound[aria-pressed=true] .loud path{animation:lit 1s infinite}.sound[aria-pressed=true] .loud path+path{animation-delay:125ms}
+
+/* A phone app stands on its device: a canvas (views.js), or a flat screen in a plain frame where there is no 3D */
+.media,.shot{position:relative}.flat{display:block;height:100%;aspect-ratio:1080/2410;margin:auto;overflow:hidden;border:clamp(4px,.5vw,7px) solid #0b0b0d;border-radius:11%/5%;box-shadow:0 0 0 1.5px #8b8b8e}
+.shot>.flat{width:max-content;height:min(calc(100svh - 112px),660px);margin:40px auto}.shot>.flat :is(video,img){width:100%;height:100%;max-height:none;object-fit:cover}.media>.flat>*,.shot>.flat>*{object-position:50% 0}:is(#tempo,[data-of=tempo] .shot) .flat>*{height:128.32%}.solids .media:not(.only) .flat{opacity:0}.device{display:block;animation:arrive .5s both}@keyframes arrive{from{opacity:0}}
+.shot.deep{min-height:min(calc(100vh - 32px),720px);touch-action:pan-y;cursor:grab;user-select:none;background:color-mix(in srgb,var(--ink) 7%,var(--bg))}.shot.deep:active{cursor:grabbing}.shot .device{translate:none!important;position:absolute;inset:0;width:100%;height:100%;--phone:0 0 .86;--cut:.5}[data-of=tempo] .shot .device{--phone:-.15 0 .88;--watch:.25 -.1 .38}@media(max-width:760px){[data-of=tempo] .shot .device{--watch:.25 -.1 .3}}.shot:has(.modes) .device{height:calc(100% - 96px)}
+.drag{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:14px;font-weight:300;pointer-events:none;transition:opacity .4s}.drag b{font-weight:800}.drag.done{opacity:0}
+/* The modes of an app, in the paper and ink of its own tab bar; asleep, it turns dark as the app does */
+.modes{position:absolute;left:50%;bottom:42px;translate:-50% 0;z-index:2;display:flex;padding:0 10px;border-radius:25px;background:#f4f3ef;color:#1b1b19;box-shadow:0 0 0 1px #0002,0 6px 24px #0003;cursor:default;transition:background .25s,color .25s}.modes[data-now=sleep]{background:#1b1b1a;color:#edece7;box-shadow:0 0 0 1px #fff2,0 6px 24px #0003}
+.modes button{position:relative;display:flex;align-items:center;gap:7px;min-height:50px;padding:0 13px;font-size:15px;letter-spacing:.02em;opacity:.62;transition:opacity .25s}.modes button:hover,.modes [aria-pressed=true]{opacity:1}.modes button::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--c)}
+.modes button::after{content:'';position:absolute;left:13px;right:13px;bottom:10px;height:2px;background:var(--c);transform:scaleX(0);transform-origin:0 0;transition:transform .25s var(--out)}.modes [aria-pressed=true]::after{transform:none}.modes [data-mode=edit]{margin-left:5px;padding-left:18px;box-shadow:inset 1px 0 #8885}.modes [data-mode=edit]::before{display:none}.modes [data-mode=edit]::after{left:18px}
+.shot:has(.modes)>.flat{height:min(calc(100svh - 178px),590px);margin:28px auto 118px}@media(max-width:480px){.shot.deep:has(.modes){min-height:62svh}}
+@media(max-width:960px){.shot:has(.modes) .device{height:calc(100% - 86px)}.modes{padding:0 5px;bottom:36px}.modes button{gap:5px;padding:0 6px;min-height:46px;font-size:13px}.modes button::after{left:6px;right:6px}.modes [data-mode=edit]{margin-left:3px;padding-left:9px}.modes [data-mode=edit]::after{left:9px}}
+@media(max-width:380px){.modes{padding:0 3px}.modes button{gap:4px;padding:0 5px;font-size:12px}}@media(max-width:350px){.modes button{gap:3px;padding:0 3px;font-size:11px}}
+/* LiveBridge: one sentence in three moments, on the paper of the app. Each fills while its stretch of the clip plays; what was wrong is struck out. */
+.turns{left:20px;right:20px;translate:none;max-width:800px;margin-inline:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;border-radius:14px;overflow:hidden}
+.turns button{display:grid;align-content:start;min-height:84px;padding:15px 18px 16px;font-size:16px;line-height:1.4;letter-spacing:0;text-align:left;text-wrap:balance;opacity:1}.turns button+button{border-left:1px solid #0000001c}.turns [data-mode]::before{display:none}
+.turns [data-mode]::after{left:0;right:0;top:0;bottom:auto;height:3px;background:#2f6fd6;transform:scaleX(var(--p,0));transition:none}
+.turns button>small{display:block;margin-bottom:4px;font-size:13px;color:#66655f}.turns span{word-break:keep-all;overflow-wrap:anywhere}.turns i{font-style:normal;font-weight:300;color:#7b7a73;background:linear-gradient(#d9531e,#d9531e) 0 54%/0 1.5px no-repeat;transition:font-weight .25s,color .25s}
+.turns .seen i{font-weight:400;color:#1b1b19}.turns [data-mode=after].seen i{font-weight:800}.turns:has([data-mode=after].seen) [data-mode=first] i{color:#66655f;background-size:100% 1.5px;transition:background-size .5s var(--out),color .25s}
+.shot:has(.turns) .device{height:calc(100% - 156px)}.shot:has(.turns)>.flat{height:min(calc(100svh - 236px),560px);margin:28px auto 172px}.shot:has(.turns) .sound.sound{left:16px;top:16px}.hall .shot:has(.turns) .sound.sound{left:0;top:0}
+/* On an upright phone the moments stand below each other and the line runs down; held sideways, only the words are left. */
+@media(max-width:760px) and (max-aspect-ratio:1/1){
+  .turns{left:12px;right:12px;grid-template-columns:none;border-radius:12px}.hall .turns{left:0;right:0}.turns button{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:baseline;gap:0 8px;min-height:38px;padding:9px 12px 8px 14px;font-size:14px;line-height:1.35}
+  .turns button+button{border-left:0;border-top:1px solid #0000001c}.turns [data-mode]::after{right:auto;bottom:0;width:3px;height:auto;transform:scaleY(var(--p,0))}.turns button>small{margin:0;font-size:12px}
+  .hall:has(.turns) article{--tall:52svh}.shot.deep:has(.turns){min-height:68svh}.shot:has(.turns) .device{height:calc(100% - 168px)}.shot:has(.turns) .sound{padding:0 11px}.shot:has(.turns) .sound span{position:absolute;clip-path:inset(50%)}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.turns button{min-height:44px;padding:9px 11px 7px;font-size:12.5px;line-height:1.3}.turns button>small{display:none}.shot:has(.turns) .device{height:calc(100% - 100px)}}
+
+/* BeatMix: three songs in the colours of the app, right below its clip */
+.songs{--bar:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;height:var(--bar);padding:8px;background:#1d1814;color:#f5eee7;cursor:default}
+.songs button{position:relative;display:flex;align-items:center;gap:11px;min-width:0;padding:0 16px;border-radius:24px;font-size:15px;line-height:1.2;text-align:left;white-space:nowrap}.songs button:hover{background:#ffffff14}.songs button[aria-pressed=true]{background:#ff8d61;color:#1d1814}
+.songs svg{flex:none;width:17px;height:17px;fill:#ff8d61}.songs [aria-pressed=true] svg{fill:currentColor}.songs .end,.songs [aria-pressed=true] .go{display:none}.songs [aria-pressed=true] .end{display:inline}.songs b{display:block;font-weight:700}.songs small{font-size:13px;opacity:.75}
+.songs button::after{content:'';position:absolute;left:18px;right:18px;bottom:3px;height:2px;border-radius:1px;background:#ff8d61;transform:scaleX(var(--p,0));transform-origin:0 0}.songs [aria-pressed=true]::after{background:currentColor}
+.shot:has(.songs){display:flex;flex-direction:column}.shot:has(.songs)>video{flex:1;height:auto;min-height:0;max-height:calc(100vh - 96px)}
+.hall .songs{position:absolute;left:50%;translate:-50% 0;width:max(var(--w),min(100%,440px));top:calc(50% + var(--h)/2 + 12px - var(--bar)/2);border-radius:32px;animation:arrive .4s .5s both}
+@media(max-width:760px),(max-height:520px){.songs{--bar:54px;gap:3px;padding:5px}.songs button{gap:7px;padding:0 7px;font-size:13px}.songs small{font-size:12px}.songs svg{width:14px;height:14px}.songs button::after{left:9px;right:9px}}
+
+/* Detail: a sheet, or in the corridor the wall piece itself with text beside it */
+dialog{width:min(1320px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#000a}dialog article{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr)}
+dialog :is(video,img){display:block;width:100%;height:100%;max-height:calc(100vh - 32px);object-fit:contain;background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+dialog[data-of=via] .shot :is(video,img){object-fit:cover;aspect-ratio:1458/1080}dialog .body{padding:32px}dialog .kind{color:var(--accent)}dialog h2{font-size:clamp(28px,3.35vw,49px);margin:8px 0 0}
+dialog h3{margin:18px 0 2px;font-size:17px;font-weight:800}.words p{font-weight:300;line-height:var(--text-line)}
+.try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}.try .solid{display:inline-flex;align-items:center;background:var(--accent);text-decoration:none}.try [aria-disabled]{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);opacity:.7}.try small{flex-basis:100%;font-size:14px;color:var(--soft)}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.acts button:not(.solid){min-height:44px;padding:0 16px;text-decoration:underline;text-underline-offset:4px}
+dialog.hall{touch-action:none;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:none;overflow:hidden}.hall::backdrop{background:none}
+.hall article{height:100%;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;padding:92px var(--pad) 48px;background:linear-gradient(90deg,transparent 46%,color-mix(in srgb,var(--bg) 66%,transparent) 62%);animation:rise .3s both}.hall .shot{height:100%;touch-action:none}.hall .shot .sound{animation:arrive .4s .6s both;left:calc(50% - var(--w)/2 + 16px);top:calc(50% - var(--h)/2 + 16px)}.hall[data-of=bridge] .shot,.hall[data-of=tempo] .shot{cursor:grab}.hall .drag{bottom:-22px}.hall .modes{bottom:12px;animation:arrive .4s .5s both}.hall.leaving article{background:none}
+.hall .body{padding:0 6px 0 0;max-width:30rem;max-height:100%;align-self:center;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}.hall .body>*>*{animation:rise .55s var(--out) both;animation-delay:calc(.36s + var(--n)*.0625s)}
+.hall.leaving .body{opacity:0;transition:opacity .15s}@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+
+/* On a wide window the title and the buttons stay in sight, and only the text between them scrolls. */
+@media(min-width:761px) and (min-height:521px){
+  dialog article{max-height:calc(100vh - 32px);grid-template-rows:minmax(0,1fr)}.hall article{max-height:none}
+  dialog .body{display:flex;flex-direction:column;min-height:0}dialog .body>*{flex:none}.hall .body{overflow:visible}
+  dialog .words{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:20px;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),#0000);mask-image:linear-gradient(#000 calc(100% - 22px),#0000);scrollbar-width:thin;scrollbar-color:var(--line) #0000}.words+div>p:first-child{margin-top:6px}
+}
+@media(min-width:761px) and (min-height:521px) and (max-height:760px){dialog h3{margin-top:13px}.acts{margin-top:18px}.hall article{padding:78px var(--pad) 34px}dialog .body{padding-block:24px}.hall .body{padding-block:0}}
+
+@media(max-aspect-ratio:1/1){#hint{display:none}}
+@media(max-width:760px) and (max-aspect-ratio:1/1){
+  header{display:grid;grid-template-columns:minmax(0,1fr) auto 108px;gap:6px 12px;padding-top:12px}.name{grid-area:1/1/3/2;padding-top:4px}.name small{margin-top:4px;font-size:12px;line-height:1.35}#styles,#lang{justify-self:end}#tone{grid-area:1/2;justify-self:end}#lang{grid-area:1/3}#styles{grid-area:2/2/3/4}
+  #styles button{padding:0 14px;font-size:13px}#index a{--tick:10px;min-width:30px}[data-style=corridor] #index span{display:none}
+  .me{gap:16px}.me img{width:104px;height:104px}.refs{font-size:11px}
+  .media .sound{left:12px;top:auto;bottom:12px}
+  dialog article{grid-template-columns:minmax(0,1fr)}dialog .body{padding:20px}dialog :is(video,img){max-height:none;height:auto}.shot.deep{min-height:56svh}
+  .hall article{background:linear-gradient(transparent calc(104px + var(--tall,42svh)),color-mix(in srgb,var(--bg) 70%,transparent) calc(150px + var(--tall,42svh)));grid-template:var(--tall,42svh) minmax(0,1fr)/minmax(0,1fr);gap:18px;padding:112px 16px 0}.hall .shot{height:auto}.hall .body{align-self:stretch;padding:0 0 28px}.hall .shot:has(.modes) .drag{bottom:-2px}.hall .modes{bottom:24px}
+}
+@media(max-width:350px){.name small{display:none}}
+/* On a short screen the swipe sign moves up, away from the headline. */
+@media(max-height:850px){#cue.swipe{top:50%}}@media(max-height:600px){#cue.swipe{top:47%}}
+/* A phone held sideways */
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+  #index{top:46%}#cue.swipe{left:84%;top:52%}#cue.swipe svg{height:44vh}.down.down svg{height:60px}#index a{min-height:22px}#hint,.name small{display:none}.lead{font-size:16px}.fig strong{font-size:34px}
+  .me img{width:88px;height:88px}.refs{font-size:11px;line-height:1.45;padding-top:6px}.credits{font-size:12px;line-height:1.5}.hall article{padding:70px var(--pad) 16px;gap:32px}
+  .hall .modes{bottom:12px}.hall .shot:has(.modes) .drag{bottom:-11px}.hall .shot:not(:has(.modes)){height:calc(100% - 27px)}.hall .shot:not(:has(.modes)) .drag{bottom:-27px}dialog:not(.hall) .shot.deep{position:sticky;top:0;align-self:start;height:calc(100svh - 32px)}.shot.deep:not(:has(.modes)) .drag{bottom:3px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

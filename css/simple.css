@@ -1,0 +1,59 @@
+/* Simple: a quiet list. Every section has one screen to itself, opened by a line: category, title, picture, text, link.
+   What belongs together stands close together, and wide empty space lies between the sections. */
+[data-style=plain]{--screen:100vh;--top:clamp(60px,12vh,168px);--foot:clamp(16px,5vh,56px);--void:clamp(72px,28vh,300px);--h2:clamp(34px,min(4.6vw,8.2vh),70px);--split:clamp(28px,4vw,64px);--tint:10%}[data-style=plain][data-tone=dark]{--tint:14%} /* how much of its colour a work gives to the ground of its pictures */
+@supports(height:1svh){[data-style=plain]{--screen:100svh}}
+[data-style=plain] :is(#hint,#gl){display:none}[data-style=plain] header{background:linear-gradient(var(--bg) 62%,transparent);padding-bottom:26px}
+[data-style=plain] main{padding:0 var(--pad);overflow-x:clip} /* a title on its way is wider than its place, and must not widen the window of a phone */
+[data-style=plain] section{max-width:clamp(1480px,130vh,1800px);margin:auto;scroll-snap-align:start} /* marks a screen of the page for drift.js and glide.js; nothing snaps */
+[data-style=plain] section+section{margin-top:var(--void)}
+[data-style=plain] .copy{position:relative;min-height:var(--screen);padding:var(--top) 0 var(--foot);overflow-anchor:none} /* a browser that keeps its place when the page changes holds on to the section, not to a part that moves */
+[data-style=plain] .copy *{pointer-events:auto}[data-style=plain] :is(.swap,.swap *,.glass){pointer-events:none}
+
+/* The sections stand beside the works as plain text. Where there is no room, only ticks remain, and a name shows for a moment. */
+[data-style=plain] #index{right:8px}[data-style=plain] #index a{--tick:8px;font:14px var(--sans)}[data-style=plain] #index [aria-current=true]{--tick:20px}
+[data-style=plain] #index a:not(:hover,:focus-visible) span{opacity:0;pointer-events:none}[data-style=plain] #index.tell [aria-current=true] span{opacity:1}
+@media(max-width:1179px){[data-style=plain] #index span{background:var(--ink);color:var(--bg)}}
+@media(min-width:1180px){
+  [data-style=plain] main{padding-right:calc(var(--pad) + 176px)}[data-style=plain] #index{right:var(--pad)}
+  [data-style=plain] #index a{min-height:34px;color:var(--soft)}[data-style=plain] #index :is(a:hover,[aria-current=true]){color:var(--ink)}[data-style=plain] #index [aria-current=true]{font-weight:600}
+  [data-style=plain] #index a:nth-child(n) span{opacity:1;pointer-events:auto;padding:6px 0;background:none}
+}
+
+/* The line over a section: what it is on the left, its number on the right */
+[data-style=plain] :where(.copy>.head,.title){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px var(--split);border-top:1px solid var(--line);padding-top:12px}
+[data-style=plain] .copy>.head .count{display:block;order:1;font:14px/1.5 var(--mono);color:var(--soft)}[data-style=plain] :is(.copy>.head,.title) .kind{color:var(--soft)}
+[data-style=plain] h2{font-size:var(--h2);line-height:1.02;justify-self:start;width:max-content;max-width:100%;transform-origin:.03em 100%}[data-style=plain] .apart>*{position:relative;display:inline-block;white-space:pre;transform-origin:0 100%}[data-style=plain] .copy>.head h2{order:2;grid-column:1/-1;margin-left:-.03em}[data-style=plain] dialog h2{font-size:clamp(28px,3.35vw,49px)}
+
+/* A work: the picture as large as the window allows, with everything about it beside it, from its upper edge to its lower one */
+[data-style=plain] .copy:has(>.head){display:grid;align-content:start;grid-template-columns:minmax(0,1fr);gap:24px var(--split)}
+[data-style=plain] .media{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:color-mix(in srgb,var(--accent) var(--tint),var(--bg))} /* the ground of a film, seen until its frame is open */
+[data-style=plain] .more{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px var(--split);align-items:start}[data-style=plain] .more .solid{justify-self:start}
+[data-style=plain] .lead{font-size:clamp(17px,min(1.75vw,3vh),26px)}[data-style=plain] .fig strong{font-size:clamp(38px,min(5.4vw,9.4vh),84px)}[data-style=plain] .label{margin-top:6px;max-width:16em}
+@media(min-aspect-ratio:5/4){
+  [data-style=plain] .copy:has(>.head){grid-template-columns:minmax(0,min(67%,(var(--screen) - var(--top) - var(--foot) - var(--h2)*1.02 - 64px)*1.6)) minmax(200px,1fr)}[data-style=plain] .copy>.head{grid-column:1/-1}
+  [data-style=plain] section:not(.chapter) .more{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(10px,2.4vh,24px)}[data-style=plain] section:not(.chapter) .lead{max-width:17em}[data-style=plain] section:not(.chapter) .fig{margin-top:auto}
+}
+/* The picture is taller than its frame, so it can move behind it (drift.js). */
+[data-style=plain] .media>*{--spare:12.5%;position:absolute;left:0;top:calc(var(--spare)/-2);height:calc(100% + var(--spare))}[data-style=plain] #splat .media>*{--spare:16%}[data-style=plain] #via .media>:is(video,img){--spare:7%}
+[data-style=plain] .media>.sound{top:16px;left:16px;height:auto}
+/* The devices stand out of their panel, below more than above, where the title is. */
+[data-style=plain] .media>.flat{position:absolute;top:var(--rim);left:50%;height:calc(100% - var(--rim)*2);margin:0;transform:translateX(-50%)}[data-style=plain] :is(#bridge,#tempo) .media{--rim:clamp(12px,2vw,24px);--panel:color-mix(in srgb,var(--accent) var(--tint),var(--bg));overflow:visible;background:linear-gradient(var(--panel),var(--panel)) 50%/100% 100% no-repeat}
+[data-style=plain] .media>.device{top:-7%;height:114%;width:100%;--phone:0 -.02 .92;--cut:.4386}[data-style=plain] #tempo .media>.device{--phone:-.14 -.02 .92;--watch:.18 -.09 .42}
+
+/* The profile, and the small print at the foot of its screen */
+[data-style=plain] .card{display:contents}[data-style=plain] #end .copy{display:flex;flex-direction:column;gap:clamp(20px,5.4vh,52px)}[data-style=plain] #end .copy::before{content:"";border-top:1px solid var(--line)}[data-style=plain] .credits{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 24px}
+[data-style=plain] .refs{margin-top:auto}
+
+/* Upright windows: the words below the picture, which takes what they leave of the screen */
+@media(max-aspect-ratio:5/4){[data-style=plain] .copy:has(>.head){align-content:stretch;grid-template-rows:auto minmax(190px,1fr) auto}[data-style=plain] section:not(.chapter) .media{aspect-ratio:auto;max-height:105vw}[data-style=plain] section:not(.chapter) .fig{grid-area:1/2/3/3}[data-style=plain] .media>.device{top:-2%;height:107%;--phone:0 0 .92}}
+@media(max-width:760px) and (max-aspect-ratio:1/1){
+  [data-style=plain]{--top:108px;--foot:26px;--void:15vh}[data-style=plain] header{background:linear-gradient(var(--bg) 78%,transparent)}[data-style=plain] dialog h2{font-size:min(38px,10vw)}
+  /* The text keeps clear of the ticks at the edge. */
+  [data-style=plain] #index [aria-current=true]{--tick:14px}[data-style=plain] main{padding:0 32px 0 16px}[data-style=plain] :is(.me,.refs){margin-right:-16px}[data-style=plain] .role{font-size:15px}
+  [data-style=plain] .copy:has(>.head){gap:16px}[data-style=plain] section:not(.chapter) .media{margin:0 -32px 0 -16px;max-height:120vw}
+  [data-style=plain] .media>.sound{top:auto;left:12px}[data-style=plain] #tempo .media>.device{--phone:-.16 .02 .86;--watch:.26 -.2 .34}
+  [data-style=plain] section:not(.chapter) .more{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}[data-style=plain] section:not(.chapter) .lead{grid-column:1/-1;font-size:18px}[data-style=plain] section:not(.chapter) .fig{grid-area:2/1;font-size:14px}[data-style=plain] section:not(.chapter) .solid{grid-area:2/2;align-self:end;padding:0 17px;font-size:15px}[data-style=plain] section:not(.chapter) .fig strong{font-size:clamp(34px,11vw,46px)}
+  [data-style=plain] .credits{grid-template-columns:auto auto}[data-style=plain] .refs dd,[data-style=plain] .refs dd span{display:block}
+}
+/* A phone held sideways: no room for a name beside the figure, and little between the headline and the cue */
+@media(max-height:520px) and (min-aspect-ratio:1/1){[data-style=plain]{--h2:30px}[data-style=plain] #index.tell a:not(:hover,:focus-visible) span{opacity:0}[data-style=plain] .copy:has(>.head){row-gap:14px}[data-style=plain] .more .solid{min-height:38px;font-size:15px}}

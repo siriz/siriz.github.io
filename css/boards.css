@@ -1,0 +1,26 @@
+/* Corridor: the words of a job, free in the middle of the frames of its years. The place here is the one they have from
+   their stop; js/hall/boards-in-hall.js sets them into the perspective, the year a little in front. */
+[data-style=corridor] [data-in=page],body:not([data-style=corridor]) [data-in=hall]{display:none}
+[data-style=corridor] #career .copy{transform:none}
+[data-style=corridor] .job{--e:min(1vw,1.78vh,20px);--year:max(76px,var(--e)*11.4);--wide:min(var(--e)*60,62vw);--in:clamp(24px,var(--e)*3,56px);position:absolute;grid-area:auto;left:calc(50% - var(--wide)/2);top:calc(max(24.5vh,196px) + var(--year)*.36);width:var(--wide);grid-template-columns:minmax(0,1fr);gap:0;margin:0;padding:0 var(--in) calc(var(--in)*.8);background:none;transform-origin:0 0;opacity:var(--on,1);transition:none}
+[data-style=corridor] .job.here{opacity:var(--on,1);transform:none;transition:none}
+[data-style=corridor] .job :is(.head,.more)::before{content:none} /* the frames give way behind the words by themselves: js/hall/years-in-hall.js */
+[data-style=corridor] .job .head{justify-self:start;margin-top:calc(var(--year)*-.36);transform-origin:0 0}
+[data-style=corridor] .job .fig{display:flex;align-items:baseline;gap:.16em;margin:0;font-size:var(--year);line-height:.8;letter-spacing:-.05em;white-space:nowrap}[data-style=corridor] .job .fig strong{font-size:1em}[data-style=corridor] .job .till{font-size:.42em;letter-spacing:-.03em}[data-style=corridor] .squares{display:none}
+[data-style=corridor] .job .more{gap:0;margin-top:calc(var(--year)*.21)}[data-style=corridor] .job h3{font-size:max(26px,var(--e)*3.3);line-height:1.12;font-weight:800;letter-spacing:-.03em}
+[data-style=corridor] .job .org{margin-top:.4em;font-size:max(17px,var(--e)*1.8);font-weight:300}[data-style=corridor] .job .text{margin-top:1.1em;font-size:clamp(16px,var(--e)*1.3,23px);font-weight:400;line-height:var(--text-line);color:color-mix(in srgb,var(--ink) 84%,var(--bg))}
+[data-style=corridor] .job .solid{justify-self:start;margin-top:clamp(12px,2.4vh,20px)}
+@media(max-width:1040px) and (min-aspect-ratio:1/1){[data-style=corridor] .job{--wide:74vw}}
+@media(max-height:700px) and (min-aspect-ratio:1/1){[data-style=corridor] .job{--year:104px;top:calc(190px + var(--year)*.36)}}
+@media(max-aspect-ratio:1/1){
+  [data-style=corridor] .job{--e:min(1.7vw,20px);--wide:min(700px,100vw - 60px);--in:clamp(20px,5vw,40px);left:max(16px,50% - var(--wide)/2 - 10px);top:calc(max(29vh,214px) + var(--year)*.36)}
+}
+@media(max-aspect-ratio:1/1) and (min-width:600px){[data-style=corridor] .job{--wide:min(700px,100vw - 150px);left:max(16px,50% - var(--wide)/2 - 60px)}} /* the name beside the ticks */
+@media(max-aspect-ratio:1/1) and (max-height:700px){
+  [data-style=corridor] #career .legend{display:none}[data-style=corridor] .job{--year:66px;--in:18px;top:calc(204px + var(--year)*.36)}[data-style=corridor] .job h3{font-size:23px}[data-style=corridor] .job .org{font-size:16px}
+  [data-style=corridor] .job .text{margin-top:.8em;font-size:15px;line-height:1.5}[data-style=corridor] .job .solid{min-height:40px;margin-top:10px}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+  [data-style=corridor] .job{--year:52px;--wide:68vw;--in:20px;top:calc(116px + var(--year)*.36)}[data-style=corridor] .job h3{font-size:22px}[data-style=corridor] .job .org{font-size:16px;margin-top:.2em}
+  [data-style=corridor] .job .text{margin-top:.6em;font-size:14.5px;line-height:1.4}[data-style=corridor] .job .solid{min-height:36px;margin-top:10px}
+}

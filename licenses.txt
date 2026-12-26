@@ -1,0 +1,105 @@
+Licences of material from others
+https://siriz.github.io/
+
+The 3D page in the folder vehiclecamsplat/ has a list of its own:
+vehiclecamsplat/licenses.txt
+
+
+================================================================================
+1. Driving scenes (nuScenes)
+================================================================================
+
+The pictures and clips of VehicleCamSplat are reworked from the nuScenes
+dataset, recorded by Motional.
+https://www.nuscenes.org/nuscenes
+
+  Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora, Venice Erin Liong,
+  Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, Oscar Beijbom:
+  "nuScenes: A multimodal dataset for autonomous driving". CVPR 2020.
+
+Changes made: camera photos were made smaller, scenes were rebuilt in 3D from
+the photos and other sensor data, and rendered as pictures and clips.
+
+Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International (CC BY-NC-SA 4.0). These files are shared under the same licence:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+  media/splat.*  media/looks.*  media/night.*  media/sunny.*
+  media/reel/splat.*  media/process/splat/  og.jpg
+
+An independent, non-commercial technical study. Not endorsed by Motional.
+
+
+================================================================================
+2. Software
+================================================================================
+
+--------------------------------------------------------------------------------
+three.js
+https://github.com/mrdoob/three.js
+Used in: js/lib/three.module.min.js
+MIT License, Copyright © 2010-2024 three.js authors
+
+--------------------------------------------------------------------------------
+Bootstrap Icons
+https://github.com/twbs/icons
+Used in: js/logos.js (the marks of GitHub and LinkedIn, which belong to their owners)
+MIT License, Copyright (c) 2019-2024 The Bootstrap Authors
+
+--------------------------------------------------------------------------------
+WebXR Input Profiles, generic hand
+https://github.com/immersive-web/webxr-input-profiles
+Used in: media/hand-*.webp (pictures of the shadow, rendered from the 3D model)
+MIT License, Copyright (c) 2019 Amazon
+
+--------------------------------------------------------------------------------
+The MIT License, for the three above:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+================================================================================
+3. Typefaces
+================================================================================
+
+Hanken Grotesk     Copyright 2021 The Hanken Grotesk Project Authors
+                   SIL Open Font License 1.1, see fonts/OFL-HankenGrotesk.txt
+JetBrains Mono     Copyright 2020 The JetBrains Mono Project Authors
+                   SIL Open Font License 1.1, see fonts/OFL-JetBrainsMono.txt
+Noto Sans JP, KR   loaded from Google Fonts, SIL Open Font License 1.1
+
+
+================================================================================
+4. Seen in pictures and clips
+================================================================================
+
+VIA                MetaHuman and Unreal Engine are by Epic Games. Unreal and
+                   MetaHuman are trademarks or registered trademarks of Epic
+                   Games, Inc. in the United States of America and elsewhere.
+KUJIKUJI           Robot avatars: Bottts by Pablo Stanley, free for personal and
+                   commercial use (https://bottts.com/), through DiceBear.
+
+
+================================================================================
+5. Product names
+================================================================================
+
+Claude, ElevenLabs, MetaHuman, Unreal Engine and the other products are named
+only to say what a work was made with. The names belong to their owners, who
+have not sponsored or endorsed this site.

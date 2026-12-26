@@ -1,0 +1,27 @@
+/* Simple's first screen: the bold words are as large as the window allows, and films of the works play inside them (js/letters.js).
+   Below stand the works' names, each under a line that fills while its film runs. The cue is at the foot. */
+[data-style=plain] #start .copy{--wide:20.4cqi;--high:25vh;container-type:inline-size;padding-top:clamp(84px,15vh,190px)}
+:lang(ja) [data-style=plain] #start .copy{--wide:12.1cqi;--high:21vh}:lang(ko) [data-style=plain] #start .copy{--wide:14.3cqi;--high:21vh}
+[data-style=plain] h1{max-width:none;font-size:clamp(28px,min(4.6cqi,7vh),68px);line-height:1.1;letter-spacing:-.03em;text-wrap:initial}[data-style=plain] h1 span{display:block}
+[data-style=plain] h1 b{display:block;margin:.05em 0 0 -.045em;font-size:min(var(--wide),var(--high));line-height:.88;letter-spacing:-.045em}
+:lang(ja) [data-style=plain] h1{letter-spacing:-.01em}:lang(ja) [data-style=plain] h1 b{letter-spacing:-.03em;line-height:1.04;font-feature-settings:normal}:lang(ko) [data-style=plain] h1 b{letter-spacing:-.05em;line-height:1.02}
+.glass{position:absolute;pointer-events:none;max-width:none}.glazed.glazed{color:transparent;cursor:pointer}
+
+[data-style=plain] #start .bill{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(12px,1.7vw,28px);margin-top:clamp(24px,5.6vh,64px)}
+#start .bill a{--p:0;position:relative;min-height:44px;padding-top:12px;border-top:1px solid var(--line);text-decoration:none;font-size:14px;line-height:1.4;color:var(--soft);--accent:oklch(var(--al) var(--ac) var(--angle))}
+#start .bill a::before{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:var(--accent);transform:scaleX(var(--p));transform-origin:0 0}
+#start .bill b{display:block;font-size:clamp(15px,1.4vw,19px);font-weight:300;line-height:1.3}#start .bill :is(a:hover,.now){color:var(--ink)}#start .bill :is(a:hover,.now) b{font-weight:800}
+
+[data-style=plain] .best{position:absolute;left:0;bottom:30px}[data-style=plain] .down{display:grid;top:var(--screen);transform:translate(-50%,calc(-100% - 24px))}
+/* A low window: the words give way a little, and the note about browsers takes two lines instead of four. */
+@media(max-height:700px) and (min-width:761px){[data-style=plain] #start .copy{--high:22vh}:is(:lang(ja),:lang(ko)) [data-style=plain] #start .copy{--high:19.5vh}[data-style=plain] .best{display:flex;flex-wrap:wrap;gap:0 14px;max-width:27rem;bottom:26px}}
+@media(max-width:760px) and (max-aspect-ratio:1/1){
+  /* The long word breaks in two, and four short lines stand for the four films, with the name of the one that runs. */
+  [data-style=plain] #start .copy{--wide:29.4cqi;--high:19vh;padding-top:clamp(92px,16vh,150px)}:lang(ja) [data-style=plain] #start .copy{--wide:21cqi;--high:15vh}:lang(ko) [data-style=plain] #start .copy{--wide:24cqi;--high:15vh}
+  [data-style=plain] h1{font-size:clamp(26px,8.6cqi,44px)}[data-style=plain] h1 b{line-height:.86}
+  [data-style=plain] #start .bill{position:relative;gap:0 6px;padding-bottom:44px}#start .bill a{position:static;border:0;padding:0;min-height:30px;display:grid;align-content:start}
+  #start .bill a::before,#start .bill a::after{content:"";position:static;grid-area:1/1;height:2px;background:var(--accent)}#start .bill a::before{z-index:1}#start .bill a::after{background:var(--line);height:2px}
+  #start .bill b,#start .bill span{position:absolute;left:0;top:14px;opacity:0}#start .bill span{top:38px}#start .bill .now :is(b,span){opacity:1}#start .bill b{font-size:18px}
+  [data-style=plain] .best{position:static;margin-top:18px}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){[data-style=plain] #start .copy{--wide:10.4cqi;--high:24vh;padding-top:62px}:lang(ja) [data-style=plain] #start .copy{--wide:9.4cqi}:lang(ko) [data-style=plain] #start .copy{--wide:8.6cqi}[data-style=plain] #start .bill{margin-top:14px}#start .bill span{display:none}}

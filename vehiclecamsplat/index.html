@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" class="web">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>VehicleCamSplat — a real drive rebuilt in 3D from six cameras</title>
+<meta name="description" content="A real drive, recorded by six cameras and rebuilt as a 3D Gaussian-splat scene that plays in the browser. Independent, non-commercial technical study." />
+<meta name="theme-color" content="#0a0d12" />
+<link rel="canonical" href="https://siriz.github.io/vehiclecamsplat/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%230a0d12'/%3E%3Crect x='4' y='4' width='8' height='8' rx='2' fill='%237cf5c4'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VehicleCamSplat" />
+<meta property="og:url" content="https://siriz.github.io/vehiclecamsplat/" />
+<meta property="og:title" content="VehicleCamSplat — a real drive rebuilt in 3D from six cameras" />
+<meta property="og:description" content="Recorded by six cameras, rebuilt as a 3D scene, played in the browser. Independent, non-commercial technical study." />
+<meta property="og:image" content="https://siriz.github.io/vehiclecamsplat/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A 3D street scene seen from behind a pickup truck" />
+<meta name="twitter:card" content="summary_large_image" />
+    <!-- The loading view (folder loading/) shows how far the download has come. It is small and asked for first, so that it is there before the large files. -->
+    <script>
+      (function () {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // the plain cover then, see loading/loading.js
+        var scene = (/[?&]scene=(scene-\d+)/.exec(location.search) || [])[1] || 'scene-0103';
+        document.documentElement.classList.add('load');
+        window.loadingFiles = {};
+        [scene + '.webp', scene + '-depth.webp', 'truck.webp'].forEach(function (file) {
+          (window.loadingFiles[file] = fetch('./loading/' + file)).catch(function () {}); // loading/stage.js takes them, and asks again if one failed
+        });
+      })();
+    </script>
+    <link rel="modulepreload" href="./loading/loading.js" />
+    <link rel="modulepreload" href="./loading/stage.js" />
+    <link rel="modulepreload" href="./loading/road.js" />
+    <link rel="modulepreload" href="./loading/words.js" />
+    <link rel="modulepreload" href="./loading/scenes.js" />
+    <link rel="modulepreload" href="./loading/worker.js" />
+    <link rel="modulepreload" href="./loading/runner.js" />
+    <link rel="modulepreload" href="./loading/view.js" />
+    <link rel="modulepreload" href="./loading/shaders.js" />
+    <link rel="modulepreload" href="./loading/space.js" />
+    <script type="module" crossorigin src="./assets/entry-1dd1ed1a.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-d1d63244.css">
+    <link rel="stylesheet" href="./loading/loading.css" />
+    <script type="module" src="./loading/loading.js" onerror="document.documentElement.classList.remove('load')"></script>
+  </head>
+  <body>
+<div id="cover">
+  <picture>
+    <source id="poster-tall" media="(max-aspect-ratio: 3/4)" />
+    <img id="poster" alt="" fetchpriority="high" />
+  </picture>
+  <script>
+    // the picture of the scene in the address, before any other script has arrived
+    (function () {
+      var asked = /[?&]scene=(scene-\d+)/.exec(location.search);
+      var folder = 'scenes/' + (asked ? asked[1] : 'scene-0103') + '/';
+      if (document.documentElement.classList.contains('load')) document.getElementById('poster').loading = 'lazy'; // only needed if the loading view cannot be shown
+      document.getElementById('poster-tall').srcset = folder + 'poster_tall.webp';
+      document.getElementById('poster').src = folder + 'poster.webp';
+    })();
+  </script>
+  <div id="cover-text">
+    <h1>VehicleCamSplat</h1>
+    <p data-i18n="web.lead">A real drive, recorded by six cameras and rebuilt as a 3D scene.</p>
+    <div id="cover-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="cover-status" hidden><i></i></div>
+    <p id="cover-status" role="status"></p>
+    <button id="cover-go" type="button" hidden></button>
+    <p id="cover-note"></p>
+    <noscript><p>This page needs JavaScript to show the 3D scene.</p></noscript>
+  </div>
+  <div id="cover-foot"></div>
+</div>
+    <canvas id="stage"></canvas>
+
+    <div id="top">
+    <header id="topbar" class="panel">
+      <div class="brand"><i></i>VehicleCamSplat<small data-i18n="brand.tag">multi-camera perception studio</small></div>
+      <select id="scene" aria-label="Scene" data-i18n-aria="aria.scene"></select>
+      <div class="seg" id="views" role="group" aria-label="View" data-i18n-aria="aria.view">
+        <button data-view="chase" data-i18n="view.chase" data-i18n-title="view.chase.tip" title="Chase view (key 1)">Chase</button>
+        <button data-view="top" data-i18n="view.top" data-i18n-title="view.top.tip" title="Top view (key 2)">Top</button>
+        <button data-view="free" data-i18n="view.free" data-i18n-title="view.free.tip" title="Free orbit (key 3)">Free</button>
+      </div>
+      <div class="seg" id="layers" role="group" aria-label="Layers" data-i18n-aria="aria.layers">
+        <button data-layer="splat" data-i18n="layer.splat" data-i18n-title="layer.splat.tip">Splat</button>
+        <button data-layer="boxes" data-i18n="layer.boxes">Objects</button>
+        <button data-layer="lidar" data-i18n="layer.lidar">LiDAR</button>
+        <button data-layer="path" data-i18n="layer.path">Path</button>
+        <button data-layer="frustums" data-i18n="layer.frustums">Frustums</button>
+        <button data-layer="overlay" data-i18n="layer.overlay">2D overlay</button>
+      </div>
+      <select id="lang" aria-label="Language" data-i18n-aria="aria.lang"></select>
+      <div class="seg" id="wallmode" role="group" aria-label="Camera wall image" data-i18n-aria="aria.wall">
+        <button data-mode="rgb" data-i18n="wall.rgb" data-i18n-title="wall.rgb.tip" title="Camera images (key C cycles)">Camera</button>
+        <button data-mode="depth" data-i18n="wall.depth" data-i18n-title="wall.depth.tip" title="Depth: metric, Depth Anything V2 anchored to LiDAR">Depth</button>
+        <button data-mode="seg" data-i18n="wall.seg" data-i18n-title="wall.seg.tip" title="Semantic: classes from SegFormer-B5">Semantic</button>
+      </div>
+    </header>
+
+    <section id="wall-wrap">
+      <div id="wall" data-size="m"></div>
+      <button id="wall-size" class="panel" title="Camera wall size" data-i18n="wall.size" data-i18n-title="wall.size.tip">Size</button>
+    </section>
+    <div id="wall-legend" class="panel" hidden></div>
+    </div>
+
+    <aside id="recon" class="panel" hidden>
+      <h2 data-i18n="recon.title">Reconstruction</h2>
+      <div class="seg" id="variants" role="group" aria-label="Splat source" data-i18n-aria="aria.variants"></div>
+      <div class="row">
+        <span data-i18n="recon.look">Look</span>
+        <div class="seg" id="looks" role="group" aria-label="Splat look" data-i18n-aria="aria.looks">
+          <button data-look="drive" data-i18n="look.drive" data-i18n-title="look.drive.tip" title="Drive: road surface, sky and vehicle models around the splats">Drive</button>
+          <button data-look="photo" data-i18n="look.photo" data-i18n-title="look.photo.tip" title="Photo: the splats' own colours">Photo</button>
+          <button data-look="clay" data-i18n="look.clay" data-i18n-title="look.clay.tip" title="Clay: colourless, like a driving visualisation">Clay</button>
+        </div>
+      </div>
+      <label class="row">
+        <span data-i18n="recon.blend">Blend</span>
+        <input id="blend" type="range" min="0" max="100" value="100" />
+        <output id="blend-out">100 %</output>
+      </label>
+      <p id="recon-note" class="dim"></p>
+    </aside>
+
+    <aside id="info" class="panel">
+      <h1 id="info-name">&nbsp;</h1>
+      <p id="info-desc"></p>
+      <p id="info-meta" class="dim"></p>
+      <dl id="info-build"></dl>
+    </aside>
+
+    <aside id="hud" class="panel">
+      <div class="speed"><b id="speed">0</b><span>km/h</span></div>
+      <div id="counts"></div>
+    </aside>
+
+    <footer id="transport" class="panel">
+      <button id="play">Play</button>
+      <button id="rate" title="Playback rate" data-i18n-title="rate.tip">1×</button>
+      <canvas id="scrub"></canvas>
+      <div class="clock"><span id="time">0.0 s</span><span id="frame" class="dim"></span></div>
+    </footer>
+    <div id="message" class="panel center" hidden></div>
+
+  </body>
+</html>

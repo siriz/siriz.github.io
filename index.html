@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sungsil Hwang — Senior AI Prototyping Lead &amp; UX Engineer</title>
+<meta name="description" content="I turn UX ideas into working prototypes with AI, real-time 3D and mobile engineering. Based in Tokyo.">
+<meta name="theme-color" content="#060607">
+<link rel="canonical" href="https://siriz.github.io/">
+<link rel="alternate" hreflang="x-default" href="https://siriz.github.io/">
+<link rel="alternate" hreflang="en" href="https://siriz.github.io/?lang=en">
+<link rel="alternate" hreflang="ja" href="https://siriz.github.io/?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://siriz.github.io/?lang=ko">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siriz.github.io/">
+<meta property="og:title" content="Sungsil Hwang — Senior AI Prototyping Lead &amp; UX Engineer">
+<meta property="og:description" content="I turn UX ideas into working prototypes with AI, real-time 3D and mobile engineering. Based in Tokyo.">
+<meta property="og:image" content="https://siriz.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I turn UX ideas into working prototypes. Four works show through the bold letters: a talking digital human, a street rebuilt in 3D, an interpreter app and a launcher.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Sungsil Hwang","jobTitle":"Senior AI Prototyping Lead & UX Engineer","url":"https://siriz.github.io/","address":{"@type":"PostalAddress","addressLocality":"Tokyo","addressCountry":"JP"},"sameAs":["https://github.com/siriz","https://www.linkedin.com/in/sungsil-hwang-29aa4943"]}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/hankengrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrainsmono.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Asks for every module of the first screen at once, not one after the other. The page also works without this, only later.
+for (const file of 'js/app js/sheets data/works data/tools data/career data/cases data/words js/page js/lang js/logos js/cue js/chapters js/accent js/glyphs js/headline js/letters js/reel js/craft js/flight js/detail js/modes js/songs js/focus js/hand/hand js/hand/hand-shadow js/hand/edge js/hand/gestures js/hand/pointers js/hand/prints js/hand/rests js/drift js/arrive js/glide js/spot js/sound js/clips js/stops js/hall/plan js/figures/flat js/figures/sketch js/figures/pen js/figures/index js/figures/decision js/figures/layers js/figures/nodes js/figures/shell js/figures/workshop js/more data/earlier'.split(' ')) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: `${file}.js` }));
+</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/corridor.css">
+<link rel="stylesheet" href="css/hand.css">
+<link rel="stylesheet" href="css/simple.css">
+<link rel="stylesheet" href="css/opening.css">
+<link rel="stylesheet" href="css/chapters.css">
+<link rel="stylesheet" href="css/chapters-small.css">
+<link rel="stylesheet" href="css/boards.css">
+<link rel="stylesheet" href="css/simple-chapters.css">
+<link rel="stylesheet" href="css/craft.css">
+<link rel="stylesheet" href="css/process.css">
+<link rel="stylesheet" href="css/process-via.css">
+</head>
+<body data-style="plain" data-tone="dark">
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="hand" aria-hidden="true"></canvas>
+<header>
+  <a class="name" href="#start">Sungsil Hwang<small></small></a>
+  <div id="styles" role="group"></div>
+  <button id="tone" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+  <div id="lang" role="group"></div>
+</header>
+<nav id="index"></nav>
+<main id="main"></main>
+<noscript>
+  <style>#main,#cue,#tip,#tone{display:none}noscript{display:block;max-width:34em;padding:26vh 24px 0;margin:auto}noscript h1{font:800 clamp(34px,6vw,60px)/1.06 var(--sans)!important;letter-spacing:-.03em!important}noscript p{margin-top:20px}</style>
+  <h1>I turn UX ideas into working prototypes.</h1>
+  <p>Sungsil Hwang, Senior AI Prototyping Lead &amp; UX Engineer, Tokyo. This page needs JavaScript to show the work.</p>
+  <p><a href="https://github.com/siriz">GitHub</a>, <a href="https://www.linkedin.com/in/sungsil-hwang-29aa4943">LinkedIn</a></p>
+</noscript>
+<p id="hint"></p>
+<div id="cue" aria-hidden="true"></div>
+<div id="tip" aria-hidden="true"><i></i><span></span></div>
+<dialog id="detail" aria-labelledby="d-title"></dialog>
+<dialog id="process" aria-labelledby="p-title"></dialog>
+<dialog id="more" aria-labelledby="m-title"></dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

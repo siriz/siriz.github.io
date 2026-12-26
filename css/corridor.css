@@ -1,0 +1,52 @@
+/* Corridor: the camera walks, the text changes in one place. */
+[data-style=corridor] section{height:150vh}[data-style=corridor] #start{height:110vh}[data-style=corridor] #end{height:100vh;height:100svh}
+[data-style=corridor] header{background:radial-gradient(ellipse 380px 84px at 0 0,var(--bg) 45%,transparent)}[data-style=corridor] small{color:var(--ink)}
+[data-style=corridor] .copy{position:fixed;inset:auto 0 0;padding:110px var(--pad) 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(31rem,46vw));align-items:end;gap:20px 56px;opacity:0;visibility:hidden;transform:translateY(30px);transition:opacity .22s,transform .5s var(--out),visibility .22s}
+[data-style=corridor] .past .copy{transform:translateY(-30px)}[data-style=corridor] .on .copy{opacity:1;visibility:visible;transform:translateY(calc(var(--d,0)*-60px));transition:opacity .22s,transform .14s ease-out,visibility .22s}
+/* On the way to a work the sentence rises and the figure comes closer: they settle as the visitor arrives. */
+[data-style=corridor] .on :is(.lead,.fig){--way:max(0,var(--d,0)*-1);transition:transform .14s ease-out;transform:translateY(calc(var(--way)*44px))}[data-style=corridor] .on .fig{transform-origin:0 100%;transform:translateY(calc(var(--way)*18px)) scale(calc(1 - var(--way)*.8))}
+
+[data-style=corridor] #start .copy{display:block;padding-bottom:62px}[data-style=corridor] .best{position:absolute;left:var(--pad);bottom:18px;display:flex;gap:0 20px}[data-style=corridor] :is(.best,#hint){background:color-mix(in srgb,var(--bg) 78%,transparent);box-shadow:0 0 6px 6px color-mix(in srgb,var(--bg) 78%,transparent)}
+[data-style=corridor] h1{max-width:9.6em}:lang(ko) [data-style=corridor] h1{max-width:11.5em}
+[data-style=corridor] :is(.head,.more){position:relative;isolation:isolate}[data-style=corridor] .head{justify-self:start;z-index:1}
+[data-style=corridor] :is(.head,.more)::before{content:"";position:absolute;inset:-26px -44px -60px;z-index:-1;background:var(--bg);opacity:.84;filter:blur(26px)}
+[data-style=corridor] .count{display:block;font:14px var(--mono)}[data-style=corridor] .kind{order:1;display:flex;align-items:center;gap:9px}[data-style=corridor] .kind::before{content:"";width:9px;height:9px;background:var(--accent)}
+[data-style=corridor] h2{font-size:clamp(46px,7.6vw,122px);margin:6px 0 12px -.04em}[data-style=corridor] #splat h2{font-size:clamp(38px,5.9vw,94px)}
+[data-style=corridor] .more{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px 20px}[data-style=corridor] .lead{grid-column:1/-1}[data-style=corridor] .sound.side{display:inline-flex}[data-style=corridor] #via .more{grid-template-columns:minmax(0,1fr) auto auto;column-gap:10px}[data-style=corridor] .label{margin-top:4px}[data-style=corridor] #splat .fig strong{font-size:clamp(38px,4.2vw,60px)}
+
+/* The end of the hall: the profile stands free in the middle of the window, where all lines lead (js/hall/boards-in-hall.js);
+   they give way softly behind it. --e: a hundredth of the window. The small print stands outside the hall. */
+[data-style=corridor] #end .copy{inset:0;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:0;padding:64px 0 0;transform:none}
+[data-style=corridor] .card{--e:min(1vh,1.32vw);position:relative;isolation:isolate;place-self:center;display:grid;justify-items:center;text-align:center;transform-origin:0 0;opacity:var(--on,1)}
+[data-style=corridor] .card::before{content:"";position:absolute;z-index:-1;inset:-8% -30% -26%;background:radial-gradient(closest-side,var(--bg) 40%,color-mix(in srgb,var(--bg) 74%,transparent) 62%,color-mix(in srgb,var(--bg) 26%,transparent) 82%,transparent)}
+[data-style=corridor] .me{flex-direction:column;gap:clamp(14px,var(--e)*2.4,30px)}[data-style=corridor] .me img{width:clamp(96px,var(--e)*13.4,176px);height:auto;border-radius:50%;box-shadow:0 0 0 7px var(--bg);transform-origin:0 0}
+[data-style=corridor] #end h2{margin:0;font-size:clamp(38px,var(--e)*6.6,88px)}[data-style=corridor] .role{margin-top:clamp(8px,var(--e)*1.2,16px);font-size:clamp(17px,var(--e)*1.7,23px)}
+[data-style=corridor] .credits{display:flex;justify-content:center;gap:2px clamp(24px,var(--e)*2.9,40px);margin-top:clamp(20px,var(--e)*3.2,40px);font-size:clamp(14px,var(--e)*1.3,16px)}[data-style=corridor] .links{margin-top:clamp(10px,var(--e)*2,26px);font-size:clamp(17px,var(--e)*1.5,19px)}
+[data-style=corridor] .refs{padding:11px var(--pad) 15px;text-align:left;background:var(--bg)}
+
+@media(max-width:1180px){[data-style=corridor] .more .solid :is(b,i){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:760px) and (max-aspect-ratio:1/1){
+  [data-style=corridor] header{background:linear-gradient(var(--bg) 30%,transparent)}[data-style=corridor] #index [aria-current=true]{--tick:24px}[data-style=corridor] .role{max-width:calc(100vw - 88px);text-wrap:balance}
+  [data-style=corridor] .copy{grid-template-columns:minmax(0,1fr);gap:10px;padding:90px 16px 22px;background:linear-gradient(transparent,var(--bg) 34%)}[data-style=corridor] :is(.head,.more)::before{content:none}
+  [data-style=corridor] section h2,[data-style=corridor] #splat h2{overflow-wrap:anywhere;font-size:clamp(36px,11vw,60px)}[data-style=corridor] .fig strong{font-size:38px}
+  [data-style=corridor] #end .copy{background:none;padding-top:104px}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+  [data-style=corridor] .copy{padding-bottom:18px}[data-style=corridor] #start .copy{padding-bottom:22px}[data-style=corridor] .best{left:auto;right:var(--pad);bottom:16px;display:grid;text-align:right}[data-style=corridor] section h2,[data-style=corridor] #splat h2{font-size:min(8vw,52px)}
+  [data-style=corridor] h1{max-width:12em}[data-style=corridor] #end .copy{padding-top:56px}
+  [data-style=corridor] .me{flex-direction:row;gap:14px;text-align:left}[data-style=corridor] .me img{width:72px}[data-style=corridor] #end h2{font-size:32px}[data-style=corridor] .role{margin-top:4px;max-width:13.4em;font-size:15px;line-height:1.25;text-wrap:balance}
+  [data-style=corridor] .credits{margin-top:10px;font-size:12px}[data-style=corridor] .links{margin-top:2px;font-size:16px}
+}
+/* Held upright, or in a low window, the facts are lines of text, clear of the ticks. */
+@media(max-aspect-ratio:1/1),(max-height:520px){
+  [data-style=corridor] .credits{flex-wrap:wrap;gap:0;max-width:25em}[data-style=corridor] .credits div{display:flex;gap:.7em}[data-style=corridor] .credits div:nth-child(-n+2){flex-basis:100%;justify-content:center}[data-style=corridor] .credits div:last-child::before{content:"·";margin:0 .1em 0 .8em;color:var(--soft)}
+}
+@media(max-aspect-ratio:1/1){[data-style=corridor] .card{--e:min(.9vh,1.5vw)}[data-style=corridor] #end h2{font-size:clamp(38px,11.4vw,80px)}[data-style=corridor] .role{font-size:clamp(16px,2.5vw,22px)}[data-style=corridor] .credits{margin-top:calc(var(--e)*3.2);font-size:clamp(13px,1.95vw,17px)}[data-style=corridor] .links{margin-top:calc(var(--e)*1.6);font-size:clamp(17px,2.3vw,20px)}}
+/* Off the wall, a title has the width of the text beside the picture, not of the hall. */
+[data-style=corridor] dialog h2{font-size:clamp(34px,4.4vw,62px);overflow-wrap:anywhere}
+/* The headline keeps clear of the note about browsers, which needs two lines in a narrow window. */
+@media(min-width:761px) and (min-height:521px){[data-style=corridor] #start .copy{padding-bottom:calc(50px + 1.6vw)}}@media(hover:hover){[data-style=corridor] h1{font-size:min(var(--h1),15.5vh)}:is(:lang(ja),:lang(ko)) [data-style=corridor] h1{font-size:min(var(--h1),13.2vh)}}
+@media(hover:hover) and (max-width:1179px){[data-style=corridor] .best{flex-wrap:wrap;max-width:28rem}[data-style=corridor] #start .copy{padding-bottom:92px}}
+/* On touch screens one swipe is one work; in between, the hall follows the finger. */
+@media(hover:none) and (pointer:coarse){html:has([data-style=corridor]){scroll-snap-type:y mandatory}[data-style=corridor] section{scroll-snap-align:start;scroll-snap-stop:always}[data-style=corridor] section:not(#end){height:65vh;height:65svh}}
+@media(prefers-reduced-motion:reduce){[data-style=corridor] .on :is(.copy,.lead,.fig){transform:none}}
